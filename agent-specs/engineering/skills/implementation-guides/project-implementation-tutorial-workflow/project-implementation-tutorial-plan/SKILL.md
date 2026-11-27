@@ -1,6 +1,6 @@
 ---
 name: project-implementation-tutorial-plan
-description: v0.3.1 - Plan frontend or backend module tutorials against real source, delivering V0 business logic and contract documents before V1–Vn implementation and verification planning. Use when behavior, contracts, dependencies or coding checkpoints need clarification. Preserve agreed implementation-first tutorials.
+description: v0.4.0 - Plan hierarchical frontend or backend tutorials against real source by decomposing broad capabilities into bounded submodules, then deriving V0–Vn implementation and verification plans for a selected leaf. Use when behavior, contracts, dependencies or coding checkpoints need clarification. Preserve agreed implementation-first tutorials.
 ---
 
 # Project Implementation Tutorial Plan
@@ -10,7 +10,8 @@ description: v0.3.1 - Plan frontend or backend module tutorials against real sou
 Turn a feature discussion into a learning and implementation path through the
 actual project. The zero point is the current code without the requested
 capability, not a new standalone application. Select frontend or backend mode,
-bound the module, and plan its design and implementation versions.
+map broad capabilities into composite and leaf nodes, then plan the selected
+leaf's design and implementation versions.
 
 Preserve reference-core's useful version lineage and checkpoint discipline
 without requiring extraction. Preserve from-scratch's connected teaching steps
@@ -21,7 +22,7 @@ Read [the planning record guide](references/planning-record.md)
 before writing local records. Keep version decisions in `planning.yaml`, not
 execution bookkeeping in the public plan. No extra record skill is needed.
 
-## Modes and Module Versions
+## Modes, Tutorial Hierarchy, and Leaf Versions
 
 Choose the mode from the requested work and actual source; state it without
 asking again when clear. Read only the applicable mode reference:
@@ -31,22 +32,47 @@ asking again when clear. Read only the applicable mode reference:
 - **backend:** [Backend planning](references/backend.md). Start from the real
   business process, invariants, data ownership, and interface/effect boundaries.
 
-A feature spanning both sides can have linked frontend and backend modules.
-Keep one authoritative shared API contract and name its owner; do not invent a
-third mode or copy the contract into competing documents.
+A feature spanning both sides can have linked frontend and backend nodes. Keep
+one authoritative shared API contract and name its owner; do not invent a third
+mode or copy the contract into competing documents.
 
-For a new module series, use **V0 for design discussion, the module design and
-applicable contract documents**, then **V1–Vn for incremental implementation
-tutorials**. Each module has its own version line; dependencies identify the other module and version,
-not just an ambiguous V0. Split by coherent user or business capability, not
-one module per screen, component, database table, or code layer.
+Do not derive a version line until the tutorial hierarchy is understood. Use
+these levels:
 
-V0 has three ordered parts: complete business logic, contracts and constraints,
-then the implementation and verification plan. Explain actors, intent, real
+```text
+tutorial project
+└── chapter or top-level capability
+    └── composite submodule(s)
+        └── leaf capability
+            └── V0–Vn
+                └── implementation steps and checks
+```
+
+Top-level and composite nodes own `plan.md` maps: purpose, boundaries,
+reference coverage, child nodes, dependencies and sequencing. A leaf node owns
+its own `plan.md` and its local V0–Vn line. A new leaf series normally uses V0
+for design discussion, complete applicable contracts and the implementation
+handoff, then V1–Vn for incremental implementation tutorials. An explicitly
+agreed implementation-first leaf can retain an executable V0.
+
+Split by a coherent user or business capability, not one module per screen,
+component, database table or code layer. A node is ready to become a leaf only
+when it has an independent invariant, input/output boundary, state owner,
+failure path, reusable result and runnable freeze. If further splitting would
+produce file-layer or helper-level lessons, keep those as steps inside a leaf
+version.
+
+Read [Tutorial hierarchy](references/tutorial-hierarchy.md) for the split and
+stop rules. For backend work also read [Backend data flow](references/backend-data-flow.md);
+for ledgers, treasury, redemption or settlement read [Ledger and settlement](references/ledger-settlement.md).
+
+Each selected leaf's V0 has three ordered parts: complete business logic,
+contracts and constraints, then the implementation and verification plan.
+Explain actors, intent, real
 objects, prerequisites, state changes, ownership, failure paths and subsequent
 use before deriving schemas, APIs or version increments. The main design
 document connects that flow to complete, reader-usable contract documents.
-Their scope follows the module: data/storage and HTTP/RPC when applicable,
+Their scope follows the leaf: data/storage and HTTP/RPC when applicable,
 interaction/state contracts for frontend behavior. Reuse sufficient existing
 authority; do not invent a fixed document count or duplicate shared contracts.
 
@@ -89,8 +115,9 @@ the last case, use `project-implementation-tutorial-build` directly.
 
 1. Recover the agreed outcome.
    Read the latest decisions, API examples, and requested tutorial destination.
-   Identify frontend/backend mode, module boundary, and whether the selected
-   deliverable is a design document or an implementation tutorial.
+   Identify frontend/backend mode, the requested chapter or capability, and
+   whether the selected deliverable is a hierarchy plan, a leaf design document
+   or an implementation tutorial.
    Separate confirmed rules, observed code, assumptions, and missing choices.
    Ask only about gaps that change behavior, contracts, or scope. Do not restart
    an already completed design discussion.
@@ -101,53 +128,67 @@ the last case, use `project-implementation-tutorial-build` directly.
    changes, runtime, and database dialect when applicable.
    Trace input -> decisions -> state changes -> output. Cite file paths and
    symbols for existing behavior; label proposed files as new.
-3. Identify the capability gap and invariants.
+3. Load the relevant planning references.
+   Read the hierarchy reference for every broad or multi-part request. Read the
+   backend, ledger or frontend reference only when the mode and domain call for
+   it. Treat these as planning heuristics and coverage maps; the actual project
+   source remains authoritative for files, symbols and acceptance evidence.
+4. Identify the capability gap and invariants.
    Start from a concrete user action or worker event. Explain what currently
    happens and what must change. Name contracts to preserve and rules that
    tests can falsify, such as user isolation or atomic state-and-event writes.
    Reuse current infrastructure; do not design another app to explain it.
-4. Complete the selected module's logic and contracts.
-   For design V0, trace the full bounded business process before deriving its
-   interface and data constraints. Produce or sufficiently reuse the required
-   contract documents, with examples and failure semantics actual consumers
-   can implement. Check that each object, field and operation has a role in
-   that process. Settle shared dependencies without requiring every future
-   module's design. Do not leave contract creation as a later coding task.
-   When design is already sufficient, inspect drift and reuse it.
-5. Derive the version line and teaching steps.
-   For each module separate V0 design acceptance from V1–Vn runtime acceptance.
-   For each version name its prerequisite baseline, observable addition,
-   included integration, explicit exclusions, and acceptance evidence. Inspect
+5. Build or recover the hierarchy.
+   Classify each node as `composite` or `leaf`. For composite nodes, record the
+   child capabilities, owner, input/output boundary, invariant, failure path,
+   dependency edges and reason for the split. Do not make every future child
+   complete before selecting current work; map the tree broadly, then choose one
+   leaf whose prerequisites are inspectable. If a requested capability is too
+   broad to verify independently, stop at the hierarchy plan and report the
+   smallest useful leaf candidates rather than inventing V1–Vn.
+6. Complete the selected leaf's logic and contracts.
+   For leaf design V0, trace the full bounded business process before deriving
+   its interface and data constraints. Produce or sufficiently reuse the
+   required contract documents, with examples and failure semantics actual
+   consumers can implement. Check that each object, field and operation has a
+   role in that process. Settle only the selected leaf's shared dependencies;
+   do not require every future leaf's design. Do not leave contract creation as
+   a later coding task. When design is already sufficient, inspect drift and
+   reuse it.
+7. Derive the selected leaf's version line and teaching steps.
+   Separate V0 design acceptance from V1–Vn runtime acceptance. For each
+   version name its prerequisite baseline, observable addition, included
+   integration, explicit exclusions and acceptance evidence. Inspect
    prerequisite code instead of trusting an earlier claim that it is complete.
-   Choose the smallest useful capability before expanding its integration.
-   For each implementation checkpoint state the before/after behavior, an
-   immediate executable check, and what the next checkpoint reuses. Prefer
-   behavioral names over file-layer names. A core-model foundation can verify
-   a business rule without HTTP or persistence; do not invent a domain layer
+   Choose the smallest useful capability before expanding its integration. For
+   each implementation checkpoint state the before/after behavior, an
+   immediate executable check and what the next checkpoint reuses. Prefer
+   behavioral names over file-layer names. A core-model foundation can verify a
+   business rule without HTTP or persistence; do not invent a domain layer
    solely to fill a version. A requested V0 design document is a valid design
    checkpoint. Setup alone or a contract summary is not an implementation gain.
    Select the current version. End design V0 with implementation exercises and
-   verification scenarios derived from the completed logic and contracts;
-   do not silently choose unresolved product rules to fill a version table.
+   verification scenarios derived from the completed logic and contracts; do not
+   silently choose unresolved product rules to fill a version table.
    For an implementation version, use the agreed design as the starting contract.
    For implementation, map each step to exact files/symbols, the previous
-   step's gap, the change, and a check. Include migrations, callers, configuration, and test
-   guidance needed for this version's promise. The plan names test scenarios,
-   expected outcomes, and boundaries. Specify how the reader can check the
-   checkpoint without first authoring missing tests; full test source remains
-   optional. Put dependency installation and configuration in brief prerequisites
-   or at first use, not ahead of every business change.
-   Multiple files may implement one coherent behavior. Future versions remain
-   a roadmap, not hidden current tasks.
-6. Define the freeze and handoff.
-   Name the baseline needed to reproduce the tutorial, design-review evidence
-   or executable checks as appropriate, and a `commit_when` condition. Separate
-   tutorial verification from production completion. Pass this compact plan to
-   `project-implementation-tutorial-build`; do not require a second plan format.
-   After the plan is settled, update this planning task's `planning.yaml`
-   with version dependencies, acceptance conditions, decisions and open questions.
-   Preserve the source plan's meaning; YAML is a handoff record, not a second
-   planning exercise. Verify parsing, references, and local Git exclusion.
+   step's gap, the change and a check. Include migrations, callers,
+   configuration and test guidance needed for this version's promise. Name test
+   scenarios, expected outcomes and boundaries. Specify how the reader can
+   check the checkpoint without first authoring missing tests; full test source
+   remains optional. Put dependency installation and configuration in brief
+   prerequisites or at first use. Future versions and sibling leaves remain a
+   roadmap, not hidden current tasks.
+8. Define the freeze and handoff.
+   Name the baseline needed to reproduce the tutorial, hierarchy/design-review
+   evidence or executable checks as appropriate, and a `commit_when` condition.
+   Separate tutorial verification from production completion. Pass this compact
+   leaf plan to `project-implementation-tutorial-build`; do not require a
+   second plan format. After the plan is settled, update this planning task's
+   `planning.yaml` with node relationships, selected leaf, version dependencies,
+   acceptance conditions, decisions and open questions. Preserve the source
+   plan's meaning; YAML is a handoff record, not a second planning exercise.
+   Verify parsing, references and local Git exclusion.
 
 ## Decision Points
 
@@ -169,17 +210,20 @@ the last case, use `project-implementation-tutorial-build` directly.
 
 ## Output Format
 
-Use the user's language. Prefer a short scenario, a version table when useful,
-and ordered current-version tasks, not a large mandatory schema.
+Use the user's language. For a broad request, show the hierarchy and dependency
+map before the selected leaf's version table. Do not force a version table onto
+a composite node.
 
 Include:
 
-- Mode and module: frontend/backend, owned capability, selected version kind,
-  design document, and any cross-module contract/dependency.
+- Mode and scope: frontend/backend, top-level chapter, selected node kind
+  (`composite` or `leaf`), selected leaf if any, and any cross-module contract.
 - Baseline: repository, revision and relevant dirty files, observed capability.
+- Hierarchy: child nodes, each node's boundary and split reason, dependency
+  edges, reference maps used, and the stopping rule that identifies the leaf.
 - Goal and contracts: complete business flow, confirmed rules, delivered or
   reused contract documents, invariants and unresolved blockers.
-- Versions: module-local name, design/implementation kind, starts from,
+- Versions: selected-leaf-local name, design/implementation kind, starts from,
   includes/excludes, acceptance evidence, and next-step reuse or completion.
   Implementation versions also name before/after runtime behavior and an
   immediate reader check with expected result.
@@ -192,6 +236,35 @@ Include:
 
 Keep record IDs and bookkeeping out of the public plan. Briefly report the
 record path and unresolved decisions separately in the handoff.
+
+## Example: Decompose Before Planning Versions
+
+Input: "Teach our existing Share Ledger from contribution events through
+on-chain issuance."
+
+Do not produce one `share-ledger/V0–Vn` line. First classify
+`share-ledger` as a composite node and map bounded children such as:
+
+```text
+share-ledger
+├── share-model
+├── rule-engine
+├── issuance-ledger
+├── idempotent-issuance
+└── settlement-reconciliation
+```
+
+Each child needs an owner, invariant, input/output boundary, failure path and
+dependency edge. Select one inspectable leaf, for example
+`share-ledger/share-model`, then plan its local `V0–Vn`. The parent plan records
+the map and order; it does not pretend that sibling versions are already
+designed. If `issuance-ledger` still combines balance mutation, certificates
+and external settlement, split it again before deriving versions.
+
+The same rule applies to broad topics such as Linux: a top-level operating
+systems chapter can map process, memory, concurrency and persistence nodes, but
+only a bounded leaf such as page-table construction should receive a local
+version line in the current planning pass.
 
 ## Example: Plan One Executable Foundation
 
@@ -228,6 +301,15 @@ design V0 is valid, but cannot be counted as implemented first-read behavior.
 ## Red Flags
 
 - Versions are merely file layers with no observable acceptance condition.
+- A broad chapter or composite node receives a V0–Vn line before its child
+  capabilities and dependency edges are mapped.
+- A node has multiple independent invariants or failure paths but is treated as
+  one leaf without a split decision.
+- A child is named as a database table, screen, helper or code layer instead of
+  a behavior with an owner and acceptance boundary.
+- A leaf depends on an unplanned sibling or on a later version of itself.
+- A hierarchy is copied from a reference source without mapping its concepts to
+  the actual project files, symbols and constraints.
 - A later version is required for the current version's advertised behavior.
 - Targets are invented or copied from an old tutorial without checking source.
 - A complete discussion is turned into another mandatory planning ceremony.
@@ -240,7 +322,12 @@ design V0 is valid, but cannot be counted as implemented first-read behavior.
 ## Verification
 
 - [ ] Each observed source fact has a real path/symbol and a known baseline.
-- [ ] Mode, module, version kind, and shared contract ownership are explicit.
+- [ ] Mode, node kind, selected leaf, version kind and shared contract ownership
+      are explicit.
+- [ ] Composite nodes have child boundaries, split reasons, dependency edges
+      and a documented stop rule.
+- [ ] The selected leaf has one independent invariant, input/output boundary,
+      failure path and runnable freeze.
 - [ ] Design versions have their artifact and decision acceptance; implementation
       versions have executable capability acceptance.
 - [ ] Every version has prerequisites, additions, exclusions, and acceptance.
@@ -254,6 +341,8 @@ design V0 is valid, but cannot be counted as implemented first-read behavior.
 - [ ] Contract artifacts are available with the reference project or existing
       authority, with their V0 state recoverable; no required documents are
       deferred to coding or hidden only in local records.
+- [ ] Reference maps guide coverage and decomposition without replacing source
+      inspection or copying a source's chapter order as the implementation plan.
 - [ ] Tutorial writing and production implementation are separate permissions.
 - [ ] The planning record matches the plan; no build/review record is required.
 

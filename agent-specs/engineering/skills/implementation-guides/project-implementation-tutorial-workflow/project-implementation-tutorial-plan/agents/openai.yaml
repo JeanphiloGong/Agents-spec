@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Tutorial Plan"
-  short_description: "v0.3.1 - Deliver concise V0 contracts and version plans"
-  default_prompt: "Use $project-implementation-tutorial-plan to deliver this module's V0 business logic and concise, complete applicable contract documents with the reference project, then plan V1–Vn implementation and verification against real source; preserve agreed implementation-first scope."
+  short_description: "v0.4.0 - Decompose capabilities and plan leaf versions"
+  default_prompt: "Use $project-implementation-tutorial-plan to map this broad capability into chapters, composite nodes and bounded leaf submodules, then deliver the selected leaf's V0 contracts and V1–Vn implementation and verification plan against real source; preserve agreed implementation-first scope."

@@ -1,6 +1,6 @@
 # Project Implementation Tutorial Workflow
 
-Versions: **v0.3.1** (plan and review); **v0.2.0** (build).
+Versions: **v0.4.0** (plan); **v0.3.1** (review); **v0.2.0** (build).
 
 Create tutorials that teach a feature inside an existing project. The reader
 implements the changes; the agent writes and verifies the guide without
@@ -10,7 +10,7 @@ modifying the production worktree by default.
 
 | Situation | Skill | Deliverable |
 | --- | --- | --- |
-| A module needs design discussion or implementation versions | [plan](project-implementation-tutorial-plan/SKILL.md) | Complete module logic, contract documents and an implementation/verification plan |
+| A chapter or submodule needs decomposition, design discussion or implementation versions | [plan](project-implementation-tutorial-plan/SKILL.md) | Map composite/leaf nodes, then complete the selected leaf's logic, contracts and implementation/verification plan |
 | Write the selected design or coding version | [build](project-implementation-tutorial-build/SKILL.md) | A module design document, or complete real-file implementation lessons and reader checks |
 | Check whether the selected version is ready | [review](project-implementation-tutorial-review/SKILL.md) | Mode-appropriate findings and design or implementation readiness verdict |
 
@@ -20,7 +20,7 @@ not required when conversation already supplies the solution and version scope.
 
 ## Frontend and Backend Modes
 
-Select `frontend` or `backend` for each module; infer the mode from clear user
+Select `frontend` or `backend` for each selected leaf; infer the mode from clear user
 intent and actual source rather than asking redundantly. The choice affects
 what to discuss, how to teach the change, and what evidence establishes readiness.
 
@@ -29,11 +29,12 @@ what to discuss, how to teach the change, and what evidence establishes readines
 | frontend | User tasks, design/Figma, interactions, UI states, routes, required API data and state/component ownership | Working user actions through real routes/clients, feedback and relevant keyboard/viewport/failure behavior |
 | backend | Real business process, invariants, models/responsibilities, interfaces, storage/transactions and failure effects | Executable rules and the actual caller, auth, persistence and response/effect required by the scope |
 
-For a new module series, V0 delivers the module design and its applicable
-contract documents; V1–Vn incrementally implement that design. Each module has
-its own version line. Cross-module dependencies name the module and version, and both
-sides reference one authoritative API contract. Do not split every screen or
-architectural layer into a separate module.
+For a broad tutorial, first map chapters and composite nodes, then select a
+bounded leaf. V0 delivers the leaf design and its applicable contract documents;
+V1–Vn incrementally implement that design. Each leaf has its own version line.
+Qualified dependencies name the node and version, and both sides reference one
+authoritative API contract. Do not split every screen or architectural layer
+into a separate leaf.
 
 ```text
 workspace-ui (frontend)
@@ -91,13 +92,15 @@ provide per-file patches or teach document-copying/check commands.
 
 ```text
 $project-implementation-tutorial-plan
-Frontend mode. Plan the workspace module's V0 design discussion and V1–Vn
-implementation against the current project and Figma. Separate existing API
-support, unresolved behavior and cross-module prerequisites.
+Frontend mode. Map the workspace chapter into composite and leaf capabilities,
+then plan the selected leaf's V0 design discussion and V1–Vn implementation
+against the current project and Figma. Separate existing API support,
+unresolved behavior and cross-module prerequisites.
 
 $project-implementation-tutorial-plan
-Backend mode. Plan this module from V0 business/interface design to bounded
-implementation versions using our existing architecture and database.
+Backend mode. Decompose this broad capability into bounded nodes, then plan the
+selected leaf from V0 business/interface design to implementation versions using
+our existing architecture and database.
 
 $project-implementation-tutorial-build
 Turn our agreed frontend module V1 into a tutorial against the actual code. Give exact

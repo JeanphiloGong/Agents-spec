@@ -26,12 +26,12 @@ without requiring a standalone project or changing production code. An agreed
 solution can go directly to build. It preserves version and teaching discipline
 without depending on the two learning-asset packages below.
 
-Frontend and backend modes share module-local versioning: a new module's V0
-delivers complete business logic and applicable contract documents with the
-reference project, then plans V1–Vn implementation and verification. V1–Vn
-teach the implementation. The mode
-changes design focus and verification; existing implementation-first tutorials
-retain their agreed numbering.
+Frontend and backend modes use hierarchical planning for broad work: chapters
+and composite nodes map capabilities, while a bounded leaf owns its local
+version line. A leaf's V0 delivers complete business logic and applicable
+contract documents with the reference project, then plans V1–Vn implementation
+and verification. The mode changes design focus and verification; existing
+implementation-first tutorials retain their agreed numbering.
 
 ## From-Scratch Tutorial Workflow
 
