@@ -1,6 +1,6 @@
 # Project Implementation Tutorial Workflow
 
-Versions: **v0.4.0** (plan); **v0.3.1** (review); **v0.2.0** (build).
+Versions: **v0.5.0** (plan); **v0.3.1** (review); **v0.2.0** (build).
 
 Create tutorials that teach a feature inside an existing project. The reader
 implements the changes; the agent writes and verifies the guide without
@@ -29,12 +29,13 @@ what to discuss, how to teach the change, and what evidence establishes readines
 | frontend | User tasks, design/Figma, interactions, UI states, routes, required API data and state/component ownership | Working user actions through real routes/clients, feedback and relevant keyboard/viewport/failure behavior |
 | backend | Real business process, invariants, models/responsibilities, interfaces, storage/transactions and failure effects | Executable rules and the actual caller, auth, persistence and response/effect required by the scope |
 
-For a broad tutorial, first map chapters and composite nodes, then select a
-bounded leaf. V0 delivers the leaf design and its applicable contract documents;
-V1–Vn incrementally implement that design. Each leaf has its own version line.
-Qualified dependencies name the node and version, and both sides reference one
-authoritative API contract. Do not split every screen or architectural layer
-into a separate leaf.
+For a broad tutorial, first map chapters and composite nodes, assign stable IDs
+and display outlines, classify required versus alternative branches, then derive
+implementation waves and select a bounded leaf. V0 delivers the leaf design and
+its applicable contract documents; V1–Vn incrementally implement that design.
+Each leaf has its own version line. Qualified dependencies use stable node IDs;
+outline labels are for navigation and waves are for implementation order. Do
+not split every screen or architectural layer into a separate leaf.
 
 ```text
 workspace-ui (frontend)
@@ -93,14 +94,16 @@ provide per-file patches or teach document-copying/check commands.
 ```text
 $project-implementation-tutorial-plan
 Frontend mode. Map the workspace chapter into composite and leaf capabilities,
-then plan the selected leaf's V0 design discussion and V1–Vn implementation
-against the current project and Figma. Separate existing API support,
-unresolved behavior and cross-module prerequisites.
+assign stable IDs, display outlines and implementation waves, then plan the
+selected leaf's V0 design discussion and V1–Vn implementation against the
+current project and Figma. Separate existing API support, unresolved behavior
+and cross-module prerequisites.
 
 $project-implementation-tutorial-plan
 Backend mode. Decompose this broad capability into bounded nodes, then plan the
 selected leaf from V0 business/interface design to implementation versions using
-our existing architecture and database.
+our existing architecture and database. Keep branch labels for alternatives and
+keep implementation waves separate from outline numbering.
 
 $project-implementation-tutorial-build
 Turn our agreed frontend module V1 into a tutorial against the actual code. Give exact

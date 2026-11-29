@@ -23,17 +23,56 @@ tutorial project
 - A **version** adds one observable capability to the same leaf. It may contain
   multiple file edits, but they share one behavioral checkpoint.
 
+## Identity, outline and branches
+
+Give every node two identifiers:
+
+- `id`: a stable semantic path used by links and dependencies, such as
+  `share-ledger/rule-engine`;
+- `outline`: a display label used for navigation, such as `05.2`.
+
+Store `parent`, `path_kind`, `directory`, `wave` and `sequence` separately.
+Do not use a renumberable outline as the dependency ID or as the implementation
+order.
+
+Use numeric children for required capabilities that all belong to the parent:
+
+```text
+05-share-ledger/
+├── 05.1-share-model/
+├── 05.2-rule-engine/
+└── 05.3-issuance-ledger/
+```
+
+Use alphabetic labels only for alternative or conditional routes under a
+`branch_group`:
+
+```text
+05.2-rule-engine/
+└── branches/
+    ├── 05.2.a-table-based/
+    └── 05.2.b-expression-based/
+```
+
+`05.2.a` and `05.2.b` are not two required siblings. The plan must identify the
+selected route, merge condition or unresolved decision. A leaf's `V0–Vn` stays
+below the selected route; the branch label never replaces its version line.
+
 ## Planning order
 
 1. State the chapter outcome and the real project baseline.
 2. Identify independent actors, state owners, invariants and failure paths.
 3. Create composite children when those boundaries cannot be taught and frozen
    together.
-4. Draw dependency edges between children. Use qualified IDs such as
+4. Assign stable IDs, outline labels and parent relationships. Mark branches as
+   required, alternative or conditional.
+5. Draw dependency edges between children. Use qualified IDs such as
    `share-ledger/rule-engine` and `share-ledger/share-model/V1`.
-5. Select the first leaf whose prerequisites are observable in the source.
-6. Derive that leaf's V0–Vn from its own baseline and contracts.
-7. Keep sibling leaves as a roadmap until their prerequisites and current scope
+6. Topologically group ready nodes into implementation waves and record the
+   current execution pointer.
+7. Select the first leaf whose prerequisites are observable in the source.
+8. Derive that leaf's V0–Vn from its own baseline and contracts.
+9. Keep sibling leaves as a roadmap until their prerequisites and current scope
    are intentionally selected.
 
 ## Split test
@@ -82,6 +121,9 @@ Composite `plan.md` files should contain:
 - dependency graph and suggested order;
 - reference maps used;
 - selected next leaf and its prerequisite status;
+- stable IDs, outline labels and directory paths;
+- required children versus alternative or conditional branches;
+- implementation waves and the current execution pointer;
 - deferred children and why they are deferred.
 
 Leaf `plan.md` files should contain:

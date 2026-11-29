@@ -27,10 +27,12 @@ solution can go directly to build. It preserves version and teaching discipline
 without depending on the two learning-asset packages below.
 
 Frontend and backend modes use hierarchical planning for broad work: chapters
-and composite nodes map capabilities, while a bounded leaf owns its local
-version line. A leaf's V0 delivers complete business logic and applicable
-contract documents with the reference project, then plans V1–Vn implementation
-and verification. The mode changes design focus and verification; existing
+and composite nodes map capabilities, stable IDs and display outlines, while a
+bounded leaf owns its local version line. Required, alternative and conditional
+branches are explicit; implementation waves remain separate from outline
+numbering. A leaf's V0 delivers complete business logic and applicable contract
+documents with the reference project, then plans V1–Vn implementation and
+verification. The mode changes design focus and verification; existing
 implementation-first tutorials retain their agreed numbering.
 
 ## From-Scratch Tutorial Workflow

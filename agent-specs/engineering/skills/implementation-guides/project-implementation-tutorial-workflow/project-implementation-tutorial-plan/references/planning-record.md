@@ -18,13 +18,14 @@ build/review files, shared task ID, or sibling skill instructions are required.
    planning tasks instead of overwriting them.
 4. Update after a material decision or before handoff. On resume compare the
    source baseline and requirement changes before reusing version decisions.
-5. Verify node IDs are unique, each node has a frontend/backend mode, and every
-   node is explicitly `composite` or `leaf`. Qualify version IDs with their
-   leaf, for example `share-ledger/share-model/V0` and
-   `share-ledger/rule-engine/V1`; local V0 labels can repeat across leaves.
-   Verify child IDs and dependency edges exist and are acyclic, the selected
-   leaf/version exists, and acceptance matches its design/implementation kind
-   and public plan.
+5. Verify stable node IDs are unique, each node has a frontend/backend mode,
+   every node is explicitly `composite` or `leaf`, and every outline label has
+   the correct parent. Qualify version IDs with their leaf, for example
+   `share-ledger/share-model/V0` and `share-ledger/rule-engine/V1`; local V0
+   labels can repeat across leaves. Verify child IDs and dependency edges exist
+   and are acyclic, branch groups identify alternatives or conditions, the
+   selected leaf/version exists, implementation waves form a topological order,
+   and acceptance matches its design/implementation kind and public plan.
    External prerequisites name their source and promised version.
 
 ## Template
@@ -41,22 +42,39 @@ source_baseline:
   relevant_changes: []
 nodes:
   - id: "workspace"
+    outline: "01"
     kind: "composite"
     parent: null
+    path_kind: "required"
+    branch_group: null
+    branch: null
+    directory: "01-workspace"
     mode: "frontend"
     outcome: "Workspace capability map"
     children: ["workspace/file-research"]
     depends_on: []
+    wave: 0
+    sequence: 0
     split_reason: "The chapter contains separate user actions and contracts"
   - id: "workspace/file-research"
+    outline: "01.1"
     kind: "leaf"
     parent: "workspace"
+    path_kind: "required"
+    branch_group: null
+    branch: null
+    directory: "01.1-file-research"
     mode: "frontend"
     design_document: "/path/to/tutorials/workspace/file-research/plan.md"
     contract_documents:
       - "/path/to/reference/docs/contracts/file-selection.md"
     children: []
     depends_on: []
+    wave: 1
+    sequence: 0
+    status: "ready"
+    unlocks: []
+    blocked_by: []
 decisions:
   - rule: "Confirmed behavior or proposed design choice"
     status: "agreed"
@@ -74,6 +92,21 @@ versions:
     commit_when: ["Design document matches agreed decisions and V1 acceptance"]
 selected_node: "workspace/file-research"
 selected_version: "workspace/file-research/V0"
+current_execution:
+  node: "workspace/file-research"
+  version: "workspace/file-research/V0"
+  status: "ready"
+  start_here: "Complete the bounded file-selection design and contracts"
+  done_when: ["Source facts and blocking API choices are resolved"]
+  next: []
+implementation_order:
+  - wave: 0
+    nodes: ["workspace"]
+    reason: "Parent capability map and boundaries"
+    unlocks: ["workspace/file-research"]
+  - wave: 1
+    nodes: ["workspace/file-research"]
+    depends_on: ["workspace"]
 open_questions: []
 next_planning_action: "Confirm the outstanding scope choice"
 ```
@@ -93,7 +126,9 @@ bulk rewriting unrelated numbering. Design acceptance means decision/document
 readiness, not successful execution. Keep proposed API changes and unresolved
 user choices visibly unagreed. Composite nodes have no local version entries;
 their record is the child map and dependency graph. Only selected or otherwise
-explicitly planned leaf nodes receive qualified versions.
+explicitly planned leaf nodes receive qualified versions. `outline` is for
+navigation, while `wave` and `sequence` are for implementation order; do not
+derive one from the other.
 
 ## Boundaries
 

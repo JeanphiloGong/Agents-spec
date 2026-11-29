@@ -1,6 +1,6 @@
 ---
 name: project-implementation-tutorial-plan
-description: v0.4.0 - Plan hierarchical frontend or backend tutorials against real source by decomposing broad capabilities into bounded submodules, then deriving V0–Vn implementation and verification plans for a selected leaf. Use when behavior, contracts, dependencies or coding checkpoints need clarification. Preserve agreed implementation-first tutorials.
+description: v0.5.0 - Plan hierarchical frontend or backend tutorials against real source with stable node IDs, branch paths, implementation waves and leaf-local V0–Vn versions. Use when behavior, contracts, dependencies or coding checkpoints need clarification. Preserve agreed implementation-first tutorials.
 ---
 
 # Project Implementation Tutorial Plan
@@ -65,6 +65,16 @@ version.
 Read [Tutorial hierarchy](references/tutorial-hierarchy.md) for the split and
 stop rules. For backend work also read [Backend data flow](references/backend-data-flow.md);
 for ledgers, treasury, redemption or settlement read [Ledger and settlement](references/ledger-settlement.md).
+
+Keep identity separate from display order. Every node has a stable semantic
+`id` such as `share-ledger/rule-engine` and a human-facing `outline` such as
+`05.2`. `parent` expresses hierarchy; `path_kind` is `required`,
+`alternative` or `conditional`; `branch_group` and `branch` identify a fork
+when one exists. Directory names may use sortable prefixes such as
+`05.2-rule-engine` and `05.2.a-table-based`, but dependencies and links use the
+stable `id`, never a renumberable outline alone. `outline` describes the tree;
+`wave` and `sequence` describe implementation order; `V0–Vn` describes only a
+selected leaf's local version line.
 
 Each selected leaf's V0 has three ordered parts: complete business logic,
 contracts and constraints, then the implementation and verification plan.
@@ -139,14 +149,25 @@ the last case, use `project-implementation-tutorial-build` directly.
    tests can falsify, such as user isolation or atomic state-and-event writes.
    Reuse current infrastructure; do not design another app to explain it.
 5. Build or recover the hierarchy.
-   Classify each node as `composite` or `leaf`. For composite nodes, record the
-   child capabilities, owner, input/output boundary, invariant, failure path,
-   dependency edges and reason for the split. Do not make every future child
-   complete before selecting current work; map the tree broadly, then choose one
-   leaf whose prerequisites are inspectable. If a requested capability is too
-   broad to verify independently, stop at the hierarchy plan and report the
-   smallest useful leaf candidates rather than inventing V1–Vn.
-6. Complete the selected leaf's logic and contracts.
+   Classify each node as `composite` or `leaf`. Assign a stable semantic ID,
+   outline label, parent, path kind and directory path. For composite nodes,
+   record the child capabilities, owner, input/output boundary, invariant,
+   failure path, dependency edges and reason for the split. Use numeric outline
+   children for capabilities that all belong to the chapter; use alphabetic
+   branch labels only for alternative or conditional paths. Do not make every
+   future child complete before selecting current work; map the tree broadly,
+   then choose one leaf whose prerequisites are inspectable. If a requested
+   capability is too broad to verify independently, stop at the hierarchy plan
+   and report the smallest useful leaf candidates rather than inventing V1–Vn.
+6. Derive implementation order.
+   Topologically sort the selected scope by stable IDs and dependencies. Group
+   nodes that can proceed together into implementation waves; record why the
+   first ready node starts, what it unlocks and what blocks deferred nodes.
+   Keep outline labels independent from this order, because a later-numbered
+   prerequisite may need to be implemented first. Emit one current execution
+   pointer with a node, version, status, start point, done condition and next
+   unlocked work.
+7. Complete the selected leaf's logic and contracts.
    For leaf design V0, trace the full bounded business process before deriving
    its interface and data constraints. Produce or sufficiently reuse the
    required contract documents, with examples and failure semantics actual
@@ -155,7 +176,7 @@ the last case, use `project-implementation-tutorial-build` directly.
    do not require every future leaf's design. Do not leave contract creation as
    a later coding task. When design is already sufficient, inspect drift and
    reuse it.
-7. Derive the selected leaf's version line and teaching steps.
+8. Derive the selected leaf's version line and teaching steps.
    Separate V0 design acceptance from V1–Vn runtime acceptance. For each
    version name its prerequisite baseline, observable addition, included
    integration, explicit exclusions and acceptance evidence. Inspect
@@ -179,15 +200,16 @@ the last case, use `project-implementation-tutorial-build` directly.
    remains optional. Put dependency installation and configuration in brief
    prerequisites or at first use. Future versions and sibling leaves remain a
    roadmap, not hidden current tasks.
-8. Define the freeze and handoff.
+9. Define the freeze and handoff.
    Name the baseline needed to reproduce the tutorial, hierarchy/design-review
    evidence or executable checks as appropriate, and a `commit_when` condition.
    Separate tutorial verification from production completion. Pass this compact
    leaf plan to `project-implementation-tutorial-build`; do not require a
    second plan format. After the plan is settled, update this planning task's
-   `planning.yaml` with node relationships, selected leaf, version dependencies,
-   acceptance conditions, decisions and open questions. Preserve the source
-   plan's meaning; YAML is a handoff record, not a second planning exercise.
+   `planning.yaml` with node relationships, branch metadata, implementation
+   waves, current execution, selected leaf, version dependencies, acceptance
+   conditions, decisions and open questions. Preserve the source plan's
+   meaning; YAML is a handoff record, not a second planning exercise.
    Verify parsing, references and local Git exclusion.
 
 ## Decision Points
@@ -220,7 +242,10 @@ Include:
   (`composite` or `leaf`), selected leaf if any, and any cross-module contract.
 - Baseline: repository, revision and relevant dirty files, observed capability.
 - Hierarchy: child nodes, each node's boundary and split reason, dependency
-  edges, reference maps used, and the stopping rule that identifies the leaf.
+  edges, stable IDs, outline labels, directory paths, branch metadata,
+  reference maps used, and the stopping rule that identifies the leaf.
+- Implementation order: topological waves, sequence within each wave, ready
+  and blocked nodes, unlocks, and the current execution pointer.
 - Goal and contracts: complete business flow, confirmed rules, delivered or
   reused contract documents, invariants and unresolved blockers.
 - Versions: selected-leaf-local name, design/implementation kind, starts from,
@@ -243,23 +268,27 @@ Input: "Teach our existing Share Ledger from contribution events through
 on-chain issuance."
 
 Do not produce one `share-ledger/V0–Vn` line. First classify
-`share-ledger` as a composite node and map bounded children such as:
+`share-ledger` as a composite node and map bounded children with stable IDs and
+display outlines:
 
 ```text
-share-ledger
-├── share-model
-├── rule-engine
-├── issuance-ledger
-├── idempotent-issuance
-└── settlement-reconciliation
+05-share-ledger
+├── 05.1-share-model
+├── 05.2-rule-engine
+├── 05.3-issuance-ledger
+├── 05.4-idempotent-issuance
+└── 05.5-settlement-reconciliation
 ```
 
 Each child needs an owner, invariant, input/output boundary, failure path and
-dependency edge. Select one inspectable leaf, for example
-`share-ledger/share-model`, then plan its local `V0–Vn`. The parent plan records
-the map and order; it does not pretend that sibling versions are already
-designed. If `issuance-ledger` still combines balance mutation, certificates
-and external settlement, split it again before deriving versions.
+dependency edge. If `rule-engine` has two incompatible implementation routes,
+represent them as `05.2.a` and `05.2.b` under one `branch_group`; they are
+alternatives, not two required siblings. Select one inspectable leaf, for
+example `share-ledger/share-model`, then plan its local `V0–Vn`. The parent
+plan records the map, branch choices and implementation waves; it does not
+pretend that sibling versions are already designed. If `issuance-ledger` still
+combines balance mutation, certificates and external settlement, split it again
+before deriving versions.
 
 The same rule applies to broad topics such as Linux: a top-level operating
 systems chapter can map process, memory, concurrency and persistence nodes, but
@@ -301,6 +330,13 @@ design V0 is valid, but cannot be counted as implemented first-read behavior.
 ## Red Flags
 
 - Versions are merely file layers with no observable acceptance condition.
+- Numeric outline labels are used as stable dependency IDs or implementation
+  order without a separate semantic ID and sequence.
+- Alphabetic labels are used for ordinary required siblings instead of
+  alternative or conditional branches.
+- A branch has no branch group, selected route or merge condition.
+- The plan has dependencies but no topological implementation waves or current
+  execution pointer.
 - A broad chapter or composite node receives a V0–Vn line before its child
   capabilities and dependency edges are mapped.
 - A node has multiple independent invariants or failure paths but is treated as
@@ -325,7 +361,12 @@ design V0 is valid, but cannot be counted as implemented first-read behavior.
 - [ ] Mode, node kind, selected leaf, version kind and shared contract ownership
       are explicit.
 - [ ] Composite nodes have child boundaries, split reasons, dependency edges
-      and a documented stop rule.
+      stable IDs, outline labels, directory paths and a documented stop rule.
+- [ ] Branch labels identify only alternative or conditional paths, with a
+      branch group and selected route where applicable.
+- [ ] Implementation waves form an acyclic topological order independent of
+      outline numbering, and the current execution pointer is ready or has an
+      explicit blocker.
 - [ ] The selected leaf has one independent invariant, input/output boundary,
       failure path and runnable freeze.
 - [ ] Design versions have their artifact and decision acceptance; implementation
