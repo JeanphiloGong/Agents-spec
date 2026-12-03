@@ -1,6 +1,6 @@
 ---
 name: project-implementation-build
-description: v0.3.0 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into implementation-spec.md, api.md, contracts and executable guidance.
+description: v0.3.1 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into ordered implementation steps, API and contract documents, and concise reader checks.
 ---
 
 # Project Implementation Build
@@ -17,12 +17,12 @@ follow the document workflow below without an artificial implementation replay.
 The reader must be able to apply implementation code in order. Every code step
 shows the real file path, the symbol or insertion point, the complete code
 needed for that step, and the next observable result. At each capability
-checkpoint supply a directly runnable check: a minimal invocation with assertions
-or expected output, an existing test command, or a supplied verification asset.
-Minimal verification code belongs in the guide even when tests were not
-explicitly requested. Describe broader test coverage through locations, inputs,
-and expected results; expand a full test suite only when requested or when
-testing itself is the feature being taught.
+checkpoint give the reader a scenario, input, runnable action or command, and
+expected result. Prefer an existing command, a manual check through the real
+entry point, or a supplied verification asset. Keep broader test guidance in
+brief prose. Include test source only when the user requests it, the project
+requires it, or testing is the feature. If the checkpoint otherwise has no
+runnable check, supply the smallest executable invocation needed to verify it.
 
 Reuse the mode, module, version kind (`design` or `implementation`) and design authority recorded in the root, module and version `.plan.md` files. If those records are absent or contradictory, stop and report the specification defect. A new module series can use V0 for design and V1–Vn for coding. Preserve explicitly agreed implementation-first numbering, including an executable V0.
 
@@ -139,8 +139,10 @@ executable capability gains.
    Verify the chosen scope is small enough to teach and check independently.
    Start with its business behavior, not a tour of configuration files. Keep
    setup in brief prerequisites. An implementation foundation must execute a
-   meaningful rule, not merely repeat contracts; do not add a domain framework
-   just for teaching.
+   meaningful rule. For a rule-heavy backend, introduce the model, its
+   invariants and state changes before showing the methods that enforce them.
+   For a simple query, explain the existing data shape and reuse its access
+   path. For frontend work, lead with the user action, state and data flow.
 5. Write and verify one connected code step.
    Show a concrete input, call, or failure exposing the baseline's gap. Explain
    the requirement and why the selected change solves it. Name the exact file,
@@ -159,7 +161,9 @@ executable capability gains.
    actual check result, input identity, blocker, and next action. Record results
    when checks finish, not by marking all steps verified at the end.
 6. Continue through the promised integration.
-   Follow the real dependency order. Include API registration, worker invocation,
+   Follow the version plan and the real dependency order. Explain where the
+   existing code already provides a dependency and how the next step uses it.
+   Include API registration, worker invocation,
    transaction ownership, migrations, serializers, or configuration only where
    this capability requires them. Existing code is reused by verified path and
    symbol; newly proposed helpers must be fully implemented before the
@@ -269,7 +273,7 @@ it must remain understandable without the records.
 - [ ] Each capability checkpoint has a runnable reader check; broader test
       guidance names locations, inputs, expected results, and boundaries.
 - [ ] The complete entrypoint-to-output path exists for the promised scope.
-- [ ] Boundary/failure tests cover relevant invariants, not only the happy path.
+- [ ] Checks cover the relevant invariants and failure paths.
 - [ ] Replayed implementation document changes match the verified implementation.
 - [ ] Actual results are distinguished from planned or blocked checks.
 - [ ] Production worktree, shared data, and external services were not mutated.

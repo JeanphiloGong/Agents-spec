@@ -1,6 +1,6 @@
 ---
 name: project-implementation-review
-description: v0.4.0 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, dependencies, API claims, implementation boundaries and acceptance evidence.
+description: v0.4.1 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, implementation order, API claims and acceptance evidence.
 ---
 
 # Project Implementation Review
@@ -135,6 +135,12 @@ sibling build skill after identifying the defects.
    implementation/verification plan last. Each proposed increment must fulfill
    identified behavior and contracts, with concrete expected results. Check
    that no unresolved business rule is silently delegated to later coding.
+   Check that versions deliver observable capabilities and that steps within
+   each version follow their real dependencies. A rule-heavy backend should
+   explain its invariants before the methods that enforce them. Accept a direct
+   path for a simple query or a different order justified by the existing code.
+   Flag DDD abstractions without a concrete business responsibility. When an
+   API is promised, trace it through the application flow to the promised output.
    Do not demand executable tests or document-editing instructions from a
    design-only delivery. The executable-check and complete-code requirements
    here apply to implementation. For implementation, first check each
@@ -146,9 +152,11 @@ sibling build skill after identifying the defects.
    complete code example, explanation, reader check, test guidance, and next
    baseline. Check imports and full method context. Reject hidden rewrites,
    unexplained abstractions, and disconnected code dumps even when their final
-   behavior could be correct. Test guidance should name the scenario and
-   expected result. A full test suite is optional unless requested, but minimal
-   verification code is required when no existing executable check is available.
+   behavior could be correct. Verify that the reader has a scenario, input,
+   runnable action or command, and expected result at each freeze. A manual
+   check can provide sufficient evidence. Flag test source that exceeds the
+   requested or required scope. A minimal executable invocation is sufficient
+   when the available checks cannot show the promised behavior.
    Check that removing local records would not hide instructions or essential
    scope from the reader, and that audit fields stay out of the lesson.
    Reject commands pointing only to tests the reader must invent. Check that

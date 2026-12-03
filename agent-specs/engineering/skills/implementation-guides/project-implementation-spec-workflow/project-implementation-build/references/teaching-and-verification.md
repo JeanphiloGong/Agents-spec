@@ -90,13 +90,13 @@ when the caller is part of the promised behavior. A short diff is acceptable
 only when its location and unchanged context make the edit unambiguous. A
 sentence such as "add a Repository method" is not an implementation example.
 
-At every capability freeze include a runnable reader check, including its
-minimal verification code when needed. Use an existing test only if it exists
-at that point; a command for tests the reader must invent is not sufficient.
-Broader tests can be described through paths, inputs, setup, expected results,
-and boundaries. A full suite is needed in the prose only when requested or
-when testing itself is the subject. Author-only sandbox tests provide additional
-evidence, not a replacement for the reader's check.
+At each capability freeze give the reader a scenario, input, runnable action
+or command, and expected result. Use a manual check, existing test, or supplied
+verification asset available at that point. Add a minimal executable invocation
+only if those options cannot verify the checkpoint. Keep broader tests in
+brief prose. Include test source when the user requests it, the project
+requires it, or testing is the subject. Record author-only sandbox checks
+separately from the reader's check.
 
 Execute the reader check on the intermediate state. If it needs later code,
 narrow or regroup the checkpoint. Repair code failures before drafting dependent

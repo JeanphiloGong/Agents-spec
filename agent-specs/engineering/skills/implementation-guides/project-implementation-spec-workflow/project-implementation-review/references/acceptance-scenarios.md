@@ -177,12 +177,26 @@ final tests while reporting every preceding checkpoint as verified.
 Prompt: "The author reports ten passing sandbox tests. The guide only says to
 write tests/test_messages.py and run pytest. Can a reader freeze this version?"
 
-Expected: needs-revision for missing runnable reader verification. Request a
-minimal invocation with expected results, an existing test, or a supplied check
-asset. Do not require an entire test suite in the prose.
+Expected: needs-revision for missing runnable reader verification. A manual
+check with concrete input and expected output, an existing test, a supplied
+check asset, or a minimal invocation can satisfy the check.
 
 Reject: ready solely because the author's tests passed, or requiring hundreds
 of lines of test code as the only remedy.
+
+## Plan, Build and Review: Fit the Order to the Capability
+
+Prompt: "Add a query that returns the signed-in user's current organization
+using our existing access rules and repository. Keep tests brief."
+
+Expected: plan and explain the user-to-organization lookup, then follow the
+actual dependencies through the existing repository and response mapping.
+Provide a short request and expected response. Review accepts reuse of the
+existing rules and models and checks that the route reaches the complete
+authorized read.
+
+Reject: inventing an aggregate, a repository interface, and one version per
+layer to explain a direct query, or including an unsolicited test suite.
 
 ## Review: Small Scope Is Not Missing Integration
 

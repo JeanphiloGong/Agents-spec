@@ -1,6 +1,6 @@
 ---
 name: project-implementation-plan
-description: v0.6.0 - Plan one module or leaf version inside an existing implementation specification against real project source. Use when defining a .plan.md boundary, dependencies, API surface, implementation steps and acceptance evidence.
+description: v0.6.1 - Plan one module or leaf version inside an existing implementation specification against real project source. Use when defining a .plan.md boundary, dependencies, API surface, implementation order and acceptance evidence.
 ---
 
 # Project Implementation Plan
@@ -81,7 +81,7 @@ Use this shape:
 
 ## Contracts and source symbols
 
-## Implementation steps
+## Implementation path and steps
 
 ## Acceptance evidence
 
@@ -108,11 +108,22 @@ exists. A future endpoint list is not an implemented API.
    can do before and after this version, what it reuses and what remains later.
 5. Derive exact document outputs and API status from that capability. Every
    required document must have an owner, consumer and acceptance evidence.
-6. Write ordered steps mapped to actual files and symbols. Include callers,
-   persistence, configuration, migrations and tests required by the promise.
+6. Choose an implementation path from the business operation and existing code.
+   For a rule-heavy backend, explain the core objects, invariants and state
+   transitions before the methods that enforce them. Then order orchestration,
+   data access or external effects, and interface wiring by actual dependencies.
+   Use DDD patterns where they express a distinct invariant, transition, or
+   lifecycle. A simple query can reuse the existing repository and response
+   mapping directly. For frontend work, start with the user action, interaction
+   states and data needs. Briefly explain why this path fits and what it reuses.
+   Keep version boundaries tied to observable capabilities. Order the edits
+   within the version separately, mapping them to real files and symbols.
+   Include the callers, configuration and migrations the version needs.
 7. Derive dependency order, wave membership, current pointer and next unlock.
 8. Validate the `.plan.md` links, IDs, paths, YAML snippets and acceptance
    commands. Keep execution records local and separate from public plan prose.
+   Specify a reader check with the scenario, input, runnable action or command,
+   and expected result. Keep broader test guidance brief and in prose by default.
 
 ## Design and implementation versions
 

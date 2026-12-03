@@ -1,6 +1,6 @@
 # Project Implementation Specification Workflow
 
-Versions: **v0.1.2** (spec); **v0.6.0** (plan); **v0.3.0** (build); **v0.4.0** (review).
+Versions: **v0.1.2** (spec); **v0.6.1** (plan); **v0.3.1** (build); **v0.4.1** (review).
 
 This package creates an implementation specification for an existing project.
 The documents can be written as clear, step-by-step guidance for beginners,
