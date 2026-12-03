@@ -1,4 +1,0 @@
-interface:
-  display_name: "Project Tutorial Build"
-  short_description: "v0.2.0 - Write module designs and coding tutorials"
-  default_prompt: "Use $project-implementation-tutorial-build in the agreed frontend/backend mode to write this module's design document or coding tutorial, using design review for V0 and complete edits with isolated reader checks for implementation."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Implementation Plan"
+  short_description: "v0.6.0 - Plan one module or leaf version"
+  default_prompt: "Use $project-implementation-plan to read the frozen implementation-spec tree and update exactly one existing module or version .plan.md with source-backed boundaries, dependencies, API status, implementation steps and acceptance evidence."

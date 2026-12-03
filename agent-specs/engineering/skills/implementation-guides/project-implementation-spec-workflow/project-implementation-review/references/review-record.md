@@ -3,19 +3,19 @@
 ## Purpose
 
 Preserve a review's evidence, findings and scoped verdict. The input is a
-tutorial and its promised baseline; plan/build records are not prerequisites.
+an implementation document and its promised baseline; root, module and version `.plan.md` files are structural inputs.
 Do not invent authoring progress or an approved plan to populate this record.
 
 ## Recording Loop
 
-1. Identify the tutorial content, promised scope and source baseline under
+1. Identify the implementation document, promised scope and source baseline under
    review. Use any explicitly supplied prior evidence as claims to verify.
    Identify module, frontend/backend mode, version and design/implementation
    kind; the V0 label alone does not establish executable acceptance.
 2. Reuse a supplied record for the same review, or default to
-   `.agent-runs/tutorial-review/<document-topic>/review.yaml` in the tutorial
+   `.agent-runs/implementation-review/<document-topic>/review.yaml` in the implementation document
    workspace. Announce the path; do not attach it to another skill's task ID.
-3. Record concrete findings as discovered, with tutorial/source locations,
+3. Record concrete findings as discovered, with document/source locations,
    consequences and minimum corrections. Update checks after executing them.
 4. On re-review compare artifact and baseline identities. An old verdict is not
    current after changes. Verify each reported fix before closing its finding,
@@ -32,7 +32,7 @@ chapter-progress references are needed.
 
 ```yaml
 subject:
-  tutorial: "/path/to/guide.md"
+  document: "/path/to/implementation-spec.md"
   module: "files"
   mode: "frontend"
   version: "V1"
@@ -45,7 +45,7 @@ verdict: "verification-blocked"
 findings:
   - id: "R1"
     severity: "high"
-    location: "Tutorial section and real source path/symbol"
+    location: "Implementation document section and real source path/symbol"
     consequence: "Concrete impact on the promised behavior"
     correction: "Smallest correction needed"
     status: "open"
@@ -78,7 +78,7 @@ not change. A document inventory alone is not contract verification.
 ## Boundaries
 
 The user gets findings, evidence limits and a concise readiness conclusion,
-not a raw YAML dump. The tutorial is not edited by review. Missing essential
+not a raw YAML dump. The implementation document is not edited by review. Missing essential
 reader instructions cannot be excused because they exist in a local record.
 
 Only the local review record and necessary local Git ignore entry are allowed
@@ -89,5 +89,4 @@ tracked conflicts without untracking files. An explicitly read-only request
 means no persistence. Keep records after sandbox cleanup, never commit them,
 exclude credentials/private data, and report save failures.
 
-No sibling instructions, common run directory or plan/build files are required.
-Only read other phase artifacts when explicitly supplied as review inputs.
+The root, module and selected version `.plan.md` files are structural inputs. Read only the selected build outputs and explicitly supplied evidence beyond them.

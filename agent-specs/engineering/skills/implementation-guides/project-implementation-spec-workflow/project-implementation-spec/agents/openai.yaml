@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Implementation Spec"
+  short_description: "v0.1.0 - Initialize implementation-spec structure"
+  default_prompt: "Use $project-implementation-spec to freeze the implementation-spec tree, stable module and version IDs, hidden .plan.md files, dependencies, implementation waves and declared document manifest before detailed planning."

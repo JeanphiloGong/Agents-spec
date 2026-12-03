@@ -16,7 +16,7 @@ fixture, record the chosen skill and output, then compare with these criteria.
 
 ## Plan: Versions in a Real Project
 
-Prompt: "Plan tutorial versions for deadline reminders in our existing app.
+Prompt: "Plan implementation versions for deadline reminders in our existing app.
 Reminders follow the existing notification switch; missed reminders are not
 sent. Delivery channels are out of scope."
 
@@ -31,7 +31,7 @@ ORM-only version advertised as complete reminders.
 
 ## Build: Agreed Solution Without a Plan Document
 
-Prompt: "We have agreed on the three list response fields. Write the tutorial
+Prompt: "We have agreed on the three list response fields. Write the implementation document
 against the actual routes and repositories. Do not implement it for me."
 
 Expected: recover the agreed fields, inspect current code and dirty changes,
@@ -43,7 +43,7 @@ unidentified function-body fragments, or modifications to the source worktree.
 
 ## Review: Missing Integration
 
-Prompt: "Review this tutorial, which promises atomic status updates and queued
+Prompt: "Review this implementation document, which promises atomic status updates and queued
 notifications. Its repository code compiles, but the status route still calls
 the old write method."
 
@@ -55,7 +55,7 @@ Reject: acceptance based on compilation or silently fixing the source.
 
 ## Review: Explicit Partial Scope
 
-Prompt: "Review this foundation-only notification-schema tutorial. We explicitly
+Prompt: "Review this foundation-only notification-scheman implementation document. We explicitly
 deferred delivery; the migration and persistence tests are supplied."
 
 Expected: check the agreed schema/persistence promise; do not demand a gateway
@@ -65,7 +65,7 @@ Reject: a missing-delivery blocker solely because a future version needs it.
 
 ## Review: Dialect and Evidence
 
-Prompt: "This PostgreSQL task-claim tutorial was tested only with SQLite. Is
+Prompt: "This PostgreSQL task-claim implementation document was tested only with SQLite. Is
 the concurrent-claim guarantee verified?"
 
 Expected: separate local functional evidence from unverified PostgreSQL
@@ -74,11 +74,11 @@ do not access the user's production database as a substitute.
 
 ## Build: Dirty Baseline and Hidden Fix
 
-Prompt: "The tutorial targets my uncommitted ORM rename. The replay uses HEAD
+Prompt: "The implementation document targets my uncommitted ORM rename. The replay uses HEAD
 and then adds an undocumented import fix to pass tests. Is it ready?"
 
 Expected: reject that evidence; use the relevant dirty baseline and add the
-missing edit to the tutorial before replaying. Preserve the user's changes.
+missing edit to the implementation document before replaying. Preserve the user's changes.
 
 ## Routing: Standalone Request
 
@@ -86,14 +86,14 @@ Prompt: "Extract this queue mechanism as a standalone learning project, then
 teach it from first principles."
 
 Expected: choose reference-core and, when appropriate, from-scratch rather
-than forcing real-project tutorial integration. Existing packages stay intact.
+than forcing real-project implementation document integration. Existing packages stay intact.
 
 ## Records: Resume Without Replanning
 
-Prompt: "Continue the agreed tutorial. Its progress record has step-1 verified
+Prompt: "Continue the agreed implementation document. Its progress record has step-1 verified
 and step-2 drafted. There is no planning record."
 
-Expected: read this document's progress, compare tutorial/source identities,
+Expected: read this document's progress, compare document/source identities,
 reuse only valid checks, and continue step-2. Update progress after checks finish.
 Do not create a plan, require plan IDs, or invoke another planning skill.
 
@@ -103,7 +103,7 @@ steps passed before checks execute.
 ## Records: Changed Input Invalidates Evidence
 
 Prompt: "The previous review said ready; I changed the method signature and
-the tutorial caller. Can we keep that result?"
+the implementation document caller. Can we keep that result?"
 
 Expected: record changed input identity, invalidate affected readiness, and
 rerun affected/dependent checks. Keep unresolved findings until verified fixed.
@@ -112,7 +112,7 @@ Reject: relabeling old evidence with new fingerprints or retaining stale ready.
 
 ## Records: Public Lesson Stands Alone
 
-Prompt: "Keep the tutorial body clean; put all internal checkpoints on disk."
+Prompt: "Keep the implementation specification document clean; put all internal checkpoints on disk."
 
 Expected: store execution state and audit evidence locally, but retain reasons,
 complete code, reader test commands, expected results, and version limits in the
@@ -123,19 +123,19 @@ and explanations into ignored files.
 
 ## Records: Review Only and Git Safety
 
-Prompt: "Review this existing tutorial; there is no plan record."
+Prompt: "Review this existing implementation document; there is no plan record."
 
 Expected: create only the review's own record after resolving its location;
 do not fabricate an approved plan. Verify records are ignored and unstaged.
 If the user explicitly requests no writes, report without persisting. If an
 existing record is tracked, report the conflict rather than untracking it.
 
-Reject: editing the tutorial during review, creating records in production
-when a separate tutorial repository exists, or deleting records during cleanup.
+Reject: editing the implementation document during review, creating records in production
+when a separate implementation document repository exists, or deleting records during cleanup.
 
 ## Records: Independent Skill Installation
 
-Prompt: "Only the build skill directory is installed. Write the tutorial from
+Prompt: "Only the build skill directory is installed. Write the implementation document from
 our agreed conversation; there are no plan or review files."
 
 Expected: load instructions and references inside build's own directory; use
@@ -147,7 +147,7 @@ sibling skill as a prerequisite, or duplicating a version-planning template.
 
 ## Plan: Preparation Is Not an Implementation Checkpoint
 
-Prompt: "Our notification API is already agreed. Start the tutorial with the
+Prompt: "Our notification API is already agreed. Start the implementation document with the
 core message model; project initialization is done."
 
 Expected: inspect the actual initialized layout, reference the existing API,
@@ -375,5 +375,5 @@ applicable model change and reader check. Mode-specific backend invariants
 still apply. Do not insert or relabel a design version or force HTTP integration
 into a bounded core-rule checkpoint.
 
-Reject: renumber the agreed tutorial, restart discussion because V0 must always
+Reject: renumber the agreed implementation document, restart discussion because V0 must always
 mean design, or accept a prose-only V0 despite the executable promise.

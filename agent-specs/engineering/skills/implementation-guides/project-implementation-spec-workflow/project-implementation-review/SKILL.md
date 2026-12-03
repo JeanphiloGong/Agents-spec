@@ -1,16 +1,16 @@
 ---
-name: project-implementation-tutorial-review
-description: v0.3.1 - Review frontend or backend tutorials against real source. Assess V0 business logic, delivered contract documents and implementation/verification planning, or V1–Vn code, integration and executable evidence, without treating design readiness as runtime completion.
+name: project-implementation-review
+description: v0.4.0 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, dependencies, API claims, implementation boundaries and acceptance evidence.
 ---
 
-# Project Implementation Tutorial Review
+# Project Implementation Review
 
 ## Overview
 
 Determine whether a reader can complete the agreed feature version by following
-the tutorial against its stated real-project baseline. Review both engineering
+the implementation document against its stated real-project baseline. Review both engineering
 correctness and teaching continuity. Valid snippets alone are not enough.
-Review does not authorize changes to the tutorial or production code.
+Review does not authorize changes to the implementation document or production code.
 Read [the review record guide](references/review-record.md).
 Local review records are allowed; they do not grant permission to repair source.
 
@@ -61,27 +61,43 @@ user's unresolved product decisions. For implementation versions, enforce
 complete edits and replay evidence as below. Both modes reuse existing project
 architecture; neither forces DDD or a second client/API family.
 
+
+## Specification consistency
+
+Review the four layers in order. The root `.plan.md` must point to existing
+module and version paths. Each module `.plan.md` must match its declared child
+nodes. Each version `.plan.md` must declare the files that exist and the
+dependencies that precede it. Generated documents must stay inside that
+manifest.
+
+Check stable IDs separately from display outlines, ensure dependency waves are
+acyclic and executable, and verify that the current pointer names a real
+version. `api.md` may describe only an API delivered by that version. Missing
+API implementation, undeclared generated files, a version depending on a later
+freeze or a plan stored as `plan.md` are structural findings.
+
 ## When to Use
 
-- A real-project tutorial is ready for acceptance or a checkpoint review.
+- A real-project implementation document is ready for acceptance or a checkpoint review.
 - The user asks whether steps, code, integration, or tests are missing.
-- A tutorial appears correct but readers keep asking where to put its code.
+- A implementation document appears correct but readers keep asking where to put its code.
 
 **When NOT to use:** writing the first draft, production code review, or
-standalone learning-asset review. For requested tutorial repairs, use the
+standalone learning-asset review. For requested implementation document repairs, use the
 sibling build skill after identifying the defects.
 
 ## The Operating Loop
 
 1. Recover the acceptance boundary.
-   Read the latest agreed plan or discussion and the entire selected tutorial
+   Read the latest agreed plan or discussion and the entire selected implementation document
    version. Identify promised behavior, prerequisites, exclusions, baseline,
    module/mode, design authority, and claimed verification. Do not expand a
    foundation-only checkpoint into a complete feature, or shrink a complete
    feature into schemas only.
-   Read a previous review record only when resuming this review. Plan/build
-   records are optional explicitly supplied evidence, not prerequisites. Create
-   only the review's own record; do not invent a plan or authoring progress.
+   Read the root, module and selected version `.plan.md` files before reviewing
+   generated documents. Read a previous review record only when resuming this
+   review. Create only the review's own record; do not invent a plan or authoring
+   progress.
 2. Inspect the source independently.
    Read applicable rules and relevant current source, tests, and migrations
    where needed by the selected mode and scope.
@@ -89,7 +105,7 @@ sibling build skill after identifying the defects.
    reference checkpoint in the reviewed inputs. Inspect the required contract
    contents and examples; a file name, diagram or roadmap alone is insufficient.
    Compare paths, symbols, signatures, callers, field semantics, runtime, and
-   dialect. Separate actual baseline drift from tutorial errors. When source
+   dialect. Separate actual baseline drift from implementation document errors. When source
    cannot be obtained, mark source verification blocked instead of inventing it.
 3. Trace the implementation promise.
    For design-only scope, trace the specified future operation against observed
@@ -111,7 +127,7 @@ sibling build skill after identifying the defects.
      business rejection, and persistence conflict stop, and whether a write
      has already occurred. Do not require a Command, DTO, mapper, or extra
      result model without a distinct contract or lifecycle.
-   - Verify: the tutorial's path is complete and the reader can see which
+   - Verify: the implementation document's path is complete and the reader can see which
      values are transformed, reused, persisted, or returned. Mark static
      inspection separately from executed evidence.
 5. Trace the teaching chain.
@@ -152,7 +168,7 @@ sibling build skill after identifying the defects.
    bypass the very integration being claimed. A SQLite check cannot establish
    PostgreSQL lock/concurrency behavior. Report checks not run explicitly.
 7. Report findings and readiness.
-   Lead with severity-ordered findings and tutorial/source path plus line or
+   Lead with severity-ordered findings and document/source path plus line or
    symbol, the concrete consequence, and minimal correction. Give the scope
    verdict and evidence limits. Delete only disposable artifacts from this
    review. Do not edit or commit unless separately requested.
@@ -163,7 +179,7 @@ sibling build skill after identifying the defects.
 
 ## Decision Points
 
-- If the source changed since the tutorial's pinned baseline, distinguish
+- If the source changed since the implementation document's pinned baseline, distinguish
   "valid on stated baseline" from "applicable to current worktree".
 - If a boundary was agreed before writing, respect it; missing future features
   are not defects. Missing work required by the current promise is a defect.
@@ -188,16 +204,16 @@ sibling build skill after identifying the defects.
 - State explicitly when no findings were identified; absence of findings does
   not prove checks that were not run.
 - Report the record path separately; keep detailed review history out of the
-  tutorial. Important findings and limitations still belong in the user report.
+  implementation document. Important findings and limitations still belong in the user report.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 | --- | --- |
 | "All snippets compile." | They may never be called by the real route or worker. |
-| "The tutorial has all the headings." | Headings do not supply missing code, explanations, or evidence. |
+| "The implementation document has all the headings." | Headings do not supply missing code, explanations, or evidence. |
 | "A mock-only test proves rollback." | Rollback needs the relevant actual persistence path and transaction test. |
-| "The current branch passes its tests." | Those tests may not exercise the tutorial's replayed implementation. |
+| "The current branch passes its tests." | Those tests may not exercise the implementation document's replayed implementation. |
 | "Delivery is deferred, so missing notification creation is fine." | Deferral of an external channel does not remove promised local enqueue behavior. |
 
 ## Red Flags
@@ -212,7 +228,7 @@ sibling build skill after identifying the defects.
 - A renamed ORM without the required physical schema or caller changes.
 - Unstated behavior changes introduced as teaching simplifications.
 - Source-only fixes during review or real outbound sends during verification.
-- A tutorial names layers or models but never shows one complete input-to-output
+- A implementation document names layers or models but never shows one complete input-to-output
   operation, or presents a response model as if it were persistence data.
 - V0 offers schemas or endpoints without their business flow, or promises
   contract documents that are absent from the deliverable.
@@ -235,7 +251,7 @@ sibling build skill after identifying the defects.
 - [ ] Each checkpoint is teachable and reproducible from previous edits.
 - [ ] Findings cite concrete evidence and distinguish blockers from preferences.
 - [ ] Verification claims match the checks actually executed.
-- [ ] Review made no unauthorized source or tutorial edits.
+- [ ] Review made no unauthorized source or implementation document edits.
 - [ ] Local review evidence identifies current inputs and is ignored/unstaged.
 - [ ] Essential teaching content is not hidden in local records.
 
@@ -243,12 +259,12 @@ sibling build skill after identifying the defects.
 
 Read `references/acceptance-scenarios.md` when validating or changing this
 package. It contains representative routing and negative acceptance cases;
-they are evaluation prompts, not proof that an agent or tutorial passed them.
+they are evaluation prompts, not proof that an agent or implementation document passed them.
 
 ## Guardrails
 
-- Do not modify tutorials, production code, shared databases, or external state
+- Do not modify implementation specifications, production code, shared databases, or external state
   during review without explicit authorization.
 - Do not demand standalone extraction or prior use of sibling packages.
 - Do not accept "implement this later" for required current-version behavior.
-- Do not equate verified tutorial artifacts with completed production work.
+- Do not equate verified implementation specification artifacts with completed production work.

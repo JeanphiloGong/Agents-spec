@@ -1,0 +1,153 @@
+---
+name: project-implementation-spec
+description: v0.1.0 - Initialize a versioned implementation specification for an existing project. Use when creating the implementation-spec tree, module boundaries, version directories, hidden .plan.md files and declared document manifest before detailed planning.
+---
+
+# Project Implementation Spec
+
+## Purpose
+
+Initialize the durable structure for an implementation specification before any
+module or version is planned in detail. The specification is written against an
+existing project and remains readable to both engineers and agents. Its prose
+may use beginner-friendly steps, while its public identity is an implementation
+specification.
+
+This skill owns structure initialization. It freezes the root, module and
+version tree, stable IDs, display outlines, dependency edges, implementation
+waves and declared file manifest. It does not write implementation lessons,
+choose unresolved business rules, or invent runtime APIs.
+
+## Output tree
+
+Create the requested specification root, normally `implementation-spec/`:
+
+```text
+implementation-spec/
+├── README.md
+├── .plan.md
+├── contracts/
+└── <module>/
+    ├── .plan.md
+    └── <leaf>/
+        ├── .plan.md
+        └── v0/
+            ├── .plan.md
+            └── design-and-contracts.md
+```
+
+Create later version directories only when the structure has been agreed. Every
+module and version directory receives a tracked `.plan.md`, hidden by filename
+but intentionally committed. Generated documents are created only when their
+version manifest declares them.
+
+A version manifest distinguishes files required by the version from files that
+are merely possible later outputs:
+
+```yaml
+versions:
+  - id: identity-wallet/gitea-user-identity/V2
+    kind: implementation
+    directory: 02-identity-wallet/01-gitea-user-identity/v2
+    files:
+      - .plan.md
+      - implementation-spec.md
+      - api.md
+    api_status: implemented-by-this-version
+    depends_on:
+      - identity-wallet/gitea-user-identity/V1
+```
+
+Use `api_status: none` for a design or domain-only version, and
+`api_status: planned-for-later` when the plan names a future interface without
+claiming that it exists. `api.md` is declared only for a version that owns an
+API contract. Build must not create undeclared files.
+
+## Root `.plan.md` contract
+
+The root plan records the frozen map, not detailed code steps. It contains:
+
+- specification ID, source repository and baseline revision
+- module and leaf nodes with stable semantic IDs, display outlines and paths
+- `kind: composite|leaf`, parent and required/alternative/conditional path
+- branch groups and selected branches where a fork exists
+- version IDs, version kinds, declared files and API status
+- dependency edges and topological implementation waves
+- current execution pointer and explicitly deferred scope
+- shared contract owners and links to actual source authorities
+
+Numeric outlines are navigation labels. Stable IDs own dependencies and links.
+Alphabetic labels identify alternatives or conditional branches under a branch
+group. Do not use a version line on a composite node.
+
+## Module and version `.plan.md` contracts
+
+A module plan records its boundary, child leaves, owner, inputs and outputs,
+invariants, failure paths, dependencies and local version roadmap. It does not
+repeat the entire root map.
+
+A version plan records the exact work for one leaf version:
+
+```markdown
+# V2 Plan
+
+- id: identity-wallet/gitea-user-identity/V2
+- kind: implementation
+- baseline: V1 freeze `<commit-or-document>`
+- files: [implementation-spec.md, api.md]
+- api_status: implemented-by-this-version
+
+## Goal
+
+## Included boundary
+
+## Excluded boundary
+
+## Dependencies
+
+## API delivered by this version
+
+## Implementation steps
+
+## Acceptance evidence
+
+## Handoff to the next version
+```
+
+The plan skill fills these records after this skill has created them. A spec
+initialization may leave unresolved decisions explicitly marked as open, but it
+must not silently select behavior that changes data, authorization, timing or
+API semantics.
+
+## Operating loop
+
+1. Identify the existing source repository, requested specification root and
+   baseline revision. Read project rules and preserve existing files.
+2. Inspect the requested capability broadly enough to identify composite nodes,
+   bounded leaves, shared contracts and genuine alternatives.
+3. Assign stable IDs and display outlines independently. Keep ordinary required
+   children numeric and use alphabetic branch labels only for forks.
+4. Freeze module, leaf and version directories. Add root, module and version
+   `.plan.md` files with their ownership and status.
+5. Write the root manifest, dependency edges, implementation waves and current
+   pointer. Declare only files that the later build is authorized to produce.
+6. Write README navigation that points to the actual paths and explains the
+   spec/build/review lifecycle.
+7. Validate paths, links, YAML examples and duplicate IDs. Report unresolved
+   decisions instead of filling them with guessed implementation details.
+
+## Boundaries
+
+- Do not write `implementation-spec.md`, `api.md` or contract bodies as part of
+  initialization unless the user explicitly requests a same-turn build.
+- Do not create production code, migrations, routes or external services.
+- Do not rename or reorganize an existing specification without explicit scope.
+- Do not create compatibility aliases for old skill or directory names.
+
+## Completion
+
+Initialization is complete when every frozen node has a stable ID and path, each
+module and version has a `.plan.md`, the root manifest declares dependencies and
+files, README navigation resolves, and no generated document is falsely marked
+as implemented. The next invocation is `project-implementation-plan` for one
+module or version.

@@ -1,16 +1,16 @@
 ---
-name: project-implementation-tutorial-build
-description: v0.2.0 - Write frontend or backend module design documents and implementation tutorials against real project code. Use for a module's V0 design discussion or its agreed V1–Vn coding lessons, with complete edits, integration, and reader verification.
+name: project-implementation-build
+description: v0.3.0 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into implementation-spec.md, api.md, contracts and executable guidance.
 ---
 
-# Project Implementation Tutorial Build
+# Project Implementation Build
 
 ## Overview
 
-Produce the selected module design document or teach its implementation in
-frontend or backend mode. For an implementation version, produce a tutorial,
+Read the selected version `.plan.md` and produce only its declared implementation specification documents in
+frontend or backend mode. For an implementation version, produce the declared implementation specification,
 not a production patch or a standalone mock application.
-For coding versions use the actual baseline and replay tutorial changes in an
+For coding versions use the actual baseline and replay implementation document changes in an
 isolated copy to establish what the document really delivers. Design versions
 follow the document workflow below without an artificial implementation replay.
 
@@ -24,22 +24,30 @@ explicitly requested. Describe broader test coverage through locations, inputs,
 and expected results; expand a full test suite only when requested or when
 testing itself is the feature being taught.
 
-Reuse the agreed mode, module, version kind (`design` or `implementation`), and
-design authority. Infer these from clear discussion/source when not supplied;
-ask only when ambiguity changes the work. A new module series can use V0 for
-design and V1–Vn for coding. Preserve explicitly agreed implementation-first
-numbering, including an executable V0. Do not require sibling installation or
-a planning record to identify the selected mode and scope.
+Reuse the mode, module, version kind (`design` or `implementation`) and design authority recorded in the root, module and version `.plan.md` files. If those records are absent or contradictory, stop and report the specification defect. A new module series can use V0 for design and V1–Vn for coding. Preserve explicitly agreed implementation-first numbering, including an executable V0.
 
-Version planning and teaching are both essential. Reuse an agreed plan from
-conversation or a document; a separate planning skill invocation is optional.
+Version planning and document building are separate responsibilities. Build only after the selected version `.plan.md` is present and approved.
 Read `references/teaching-and-verification.md` before drafting.
 Also read [the writing progress guide](references/writing-progress.md).
-Persist execution state locally; keep the tutorial independent of these records.
+Persist execution state locally; keep the implementation document independent of these records.
+
+
+## Specification boundary
+
+The version `.plan.md` is the build contract. Read the root and module `.plan.md`
+first, then verify that the selected version exists, its baseline is available,
+and every output is declared. Build may create or update only files listed in
+that manifest. It must not add modules, versions, `.plan.md` files or API
+endpoints during drafting. A missing or contradictory plan is a reviewable spec
+problem and must be reported before writing.
+
+Create `api.md` only when `api_status` says this version implements an API.
+Future or illustrative endpoints belong in the plan's exclusions or handoff,
+never in an implemented API document.
 
 ## When to Use
 
-- "We agreed on the feature; write the tutorial against my current code."
+- "We agreed on the feature; write the implementation document against my current code."
 - "Discuss this frontend/backend module's V0 and write its design document."
 - The user needs exact file and method changes, not pseudocode or a mock app.
 - An existing implementation guide has missing callers, tests, or explanations.
@@ -106,7 +114,7 @@ executable capability gains.
    starting version, kind, promised outcome, exclusions, and document location.
    When clear, proceed without requesting another plan. Ask before choosing
    missing rules that affect contracts, data, authorization, or scope.
-   Read this tutorial's progress record if resuming. Accept an agreed conversation
+   Read this implementation document's progress record if resuming. Accept an agreed conversation
    directly; do not create a planning record. Read upstream plan/review artifacts
    only when explicitly supplied as inputs. Reconcile source and document drift
    before reusing prior verification evidence.
@@ -119,7 +127,7 @@ executable capability gains.
    changes. Identify the full input -> state -> output path for this version.
 3. Establish safe verification.
    Use a disposable copy containing the actual relevant baseline, including
-   relevant uncommitted files; do not use HEAD alone if the tutorial targets
+   relevant uncommitted files; do not use HEAD alone if the implementation document targets
    dirty code. Record provenance, exclude credentials, and use isolated test
    databases and fake external transports. Run relevant baseline checks and
    record pre-existing failures. Never send real notifications to verify prose.
@@ -163,16 +171,16 @@ executable capability gains.
    broader test scenarios, setup, expected results, and boundaries in prose.
 7. Freeze the complete version.
    Ensure the final connected step leaves all declared targets fully specified;
-   no hidden edits or new logic in an appendix. Replay the final tutorial state
+   no hidden edits or new logic in an appendix. Replay the final implementation document state
    and execute focused plus risk-appropriate regression checks. Record actual
    commands, results, and limits. Inspect the replay diff for undocumented work.
 8. Review and hand off.
-   Apply this skill's verification checklist, repair tutorial defects, and remove only
-   temporary artifacts created for this verification. Report the tutorial path,
+   Apply this skill's verification checklist, repair implementation document defects, and remove only
+   temporary artifacts created for this verification. Report the implementation document path,
    verified baseline, outcome, unverified dependencies, and next agreed version.
    A `commit_when` condition is guidance, not authorization to commit.
    Retain local task records for resumption; verify they parse, reference the
-   tutorial chapters, and are ignored and unstaged. Do not delete them with the
+   implementation document chapters, and are ignored and unstaged. Do not delete them with the
    replay sandbox. Keep self-review repair notes in progress, not the lesson;
    do not create a formal review record as a prerequisite to completion.
 
@@ -200,7 +208,7 @@ executable capability gains.
 
 ## Output Format
 
-Write in the user's language and match existing tutorial conventions.
+Write in the user's language and match existing implementation document conventions.
 
 1. Version goal, baseline, prerequisites, and explicit exclusions.
 2. A short real scenario and the behavior/contracts to preserve.
@@ -224,10 +232,10 @@ it must remain understandable without the records.
 
 | Rationalization | Reality |
 | --- | --- |
-| "The reader can fill in the Service." | Missing required integration means the tutorial has not delivered its promise. |
+| "The reader can fill in the Service." | Missing required integration means the implementation document has not delivered its promise. |
 | "Full code means replacing every large file." | Full new files or full changed methods plus exact import/caller edits are sufficient; preserve unrelated code. |
 | "Runnable means standalone." | Runnable can mean inside the actual project's runtime and test harness. |
-| "The final code passed, so the tutorial passed." | Replay the documented edits; hidden fixes cannot count as evidence. |
+| "The final code passed, so the implementation document passed." | Replay the documented edits; hidden fixes cannot count as evidence. |
 | "Only the schema is ready, so defer the route." | A schema-only checkpoint needs an upfront boundary; do not redefine a promised endpoint as finished. |
 
 ## Red Flags
@@ -262,7 +270,7 @@ it must remain understandable without the records.
       guidance names locations, inputs, expected results, and boundaries.
 - [ ] The complete entrypoint-to-output path exists for the promised scope.
 - [ ] Boundary/failure tests cover relevant invariants, not only the happy path.
-- [ ] Replayed tutorial changes match the verified implementation.
+- [ ] Replayed implementation document changes match the verified implementation.
 - [ ] Actual results are distinguished from planned or blocked checks.
 - [ ] Production worktree, shared data, and external services were not mutated.
 - [ ] Progress is current, evidence is not stale, and local records are unstaged.
@@ -270,10 +278,10 @@ it must remain understandable without the records.
 
 ## Guardrails
 
-- Write only tutorial documents, disposable verification artifacts, local task
+- Write only implementation specification documents, disposable verification artifacts, local task
   records, and their necessary local Git exclusion entry by default.
 - Production edits, external sends, shared database writes, commits, and pushes
-  require the appropriate explicit request; tutorial creation does not authorize them.
+  require the appropriate explicit request; implementation document authoring does not authorize them.
 - Do not add adapters, optional configuration, or alternate interfaces without
   a requirement and approval where applicable.
 - Never embed credentials or use production connection settings for tests.

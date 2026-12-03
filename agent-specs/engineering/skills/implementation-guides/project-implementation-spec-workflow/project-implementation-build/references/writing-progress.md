@@ -2,20 +2,20 @@
 
 ## Purpose
 
-Resume tutorial authoring from the last trustworthy chapter/checkpoint. Track
+Resume implementation document authoring from the last trustworthy chapter/checkpoint. Track
 what was written and what was actually tested. This is not a version-planning
-database. An agreed conversation is sufficient input; do not create a plan
-record or require a sibling skill before writing.
+database. The selected version `.plan.md` is required input; do not infer a
+new structure or scope while writing.
 
 ## Recording Loop
 
-1. Identify the target tutorial, selected scope and real source baseline. Read
-   an upstream plan or review only when provided or explicitly designated as
-   input; validate it against current decisions rather than scanning other runs.
+1. Identify the target implementation document, selected scope and real source baseline. Read
+   the root, module and selected version `.plan.md` files before writing; read
+   a review only when provided or explicitly designated as input; validate it against current decisions rather than scanning other runs.
    Carry module, frontend/backend mode, version and design/implementation kind
    in the document identity; another module's V0 is a different writing task.
 2. Reuse this document's supplied progress record, or default to
-   `.agent-runs/tutorial-build/<document-topic>/progress.yaml` in the tutorial
+   `.agent-runs/implementation-build/<document-topic>/progress.yaml` in the implementation document
    workspace. Announce the path and avoid collisions with unrelated guides.
 3. Record chapter state after each writing/checking increment, including missing
    code and the next exact edit. Use chapter-local IDs, not required plan IDs.
@@ -31,13 +31,13 @@ Replace illustrative values with actual locations, identities and outcomes.
 Omit `input_reference` when no upstream artifact exists.
 
 ```yaml
-tutorial: "/path/to/guide.md"
+document: "/path/to/implementation-spec.md"
 module: "files"
 mode: "frontend"
 version: "V1"
 kind: "implementation"
 scope: "The agreed capability this guide delivers"
-input_reference: "/optional/path/to/agreed-plan.md"
+input_reference: "/path/to/version/.plan.md"
 baseline:
   repository: "/path/to/project"
   revision: null
@@ -80,7 +80,7 @@ scope limits. Local state holds author progress and execution evidence. Keep
 self-review repair notes as missing content/blockers; do not fabricate a separate
 review artifact. A user-requested formal review is a distinct activity.
 
-Keep progress local and uncommitted in the tutorial workspace. Resolve the Git
+Keep progress local and uncommitted in the implementation-spec workspace. Resolve the Git
 exclude file with `git rev-parse --git-path info/exclude`, preserve its entries,
 and add a local ignore rule if needed. Verify with `git check-ignore` and
 `git ls-files`; report tracked-file conflicts, never silently untrack. An

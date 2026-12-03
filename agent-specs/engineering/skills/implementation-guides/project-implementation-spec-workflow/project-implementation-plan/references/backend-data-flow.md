@@ -1,6 +1,6 @@
 # Backend Data Flow Reference
 
-Use this map to find the right boundaries before naming backend tutorial
+Use this map to find the right boundaries before naming backend implementation document
 submodules. The actual project architecture and contracts remain authoritative.
 
 ## Trace one real operation

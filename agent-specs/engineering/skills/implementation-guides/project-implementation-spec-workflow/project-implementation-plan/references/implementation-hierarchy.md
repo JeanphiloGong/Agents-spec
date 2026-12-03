@@ -1,13 +1,13 @@
-# Tutorial Hierarchy Reference
+# Implementation specification Hierarchy Reference
 
-Use this reference when a requested tutorial covers more than one independent
+Use this reference when a requested implementation document covers more than one independent
 behavior, subsystem or failure path. It defines how to choose the level at
 which V0–Vn should begin.
 
 ## Node types
 
 ```text
-tutorial project
+implementation specification
 └── chapter or top-level capability
     └── composite node
         └── leaf node
@@ -19,7 +19,7 @@ tutorial project
 - A **composite node** groups children and owns their map, boundaries, order and
   dependency edges. It does not receive a local version line.
 - A **leaf node** owns one independently teachable behavior. It receives a
-  `plan.md` and its own V0–Vn line.
+  `.plan.md` and its own V0–Vn line.
 - A **version** adds one observable capability to the same leaf. It may contain
   multiple file edits, but they share one behavioral checkpoint.
 
@@ -114,7 +114,7 @@ version then explains those implementation steps in dependency order.
 
 ## Parent and leaf documents
 
-Composite `plan.md` files should contain:
+Composite `.plan.md` files should contain:
 
 - outcome and scope;
 - child map and split reasons;
@@ -126,7 +126,7 @@ Composite `plan.md` files should contain:
 - implementation waves and the current execution pointer;
 - deferred children and why they are deferred.
 
-Leaf `plan.md` files should contain:
+Leaf `.plan.md` files should contain:
 
 - bounded business flow and contracts;
 - leaf-local V0–Vn table;

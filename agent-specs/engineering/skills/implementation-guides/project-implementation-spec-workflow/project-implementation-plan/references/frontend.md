@@ -35,7 +35,7 @@ the decisions that change the implementation:
   localization, and existing theme behavior where they affect the task.
 
 Deliver the V0 design plus complete applicable contract documents with the
-tutorial's reference project. Define interaction/state rules and the consumed
+implementation document's reference project. Define interaction/state rules and the consumed
 API's fields, error behavior and ownership; reuse sufficient authoritative
 contracts without creating a second API definition. New or changed required
 contracts cannot remain empty templates or future implementation tasks.

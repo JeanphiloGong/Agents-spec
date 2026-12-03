@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Implementation Review"
+  short_description: "v0.4.0 - Review spec structure and evidence"
+  default_prompt: "Use $project-implementation-review to audit the root, module and version .plan.md files, generated documents, dependency order, API claims, implementation boundaries and acceptance evidence against real source."

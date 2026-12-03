@@ -2,19 +2,18 @@
 
 ## Purpose
 
-Preserve version decisions and unresolved planning questions, not tutorial
-writing progress or review findings. This record belongs to plan alone. No
+Preserve version decisions and unresolved planning questions, not implementation document writing progress or review findings. This record belongs to plan alone. No
 build/review files, shared task ID, or sibling skill instructions are required.
 
 ## Recording Loop
 
-1. Identify the chapter, frontend/backend mode, tutorial nodes, source baseline
+1. Identify the chapter, frontend/backend mode, implementation document nodes, source baseline
    and latest agreed requirements.
 2. Complete the version reasoning before translating conclusions into YAML.
    An unfinished decision stays an open question, not an invented agreement.
 3. Write or update `planning.yaml` for this planning task. Reuse a supplied
-   matching record, or default to `.agent-runs/tutorial-plan/<topic>/planning.yaml`
-   in the tutorial workspace. Announce the location; distinguish unrelated
+   matching record, or default to `.agent-runs/implementation-plan/<topic>/planning.yaml`
+   in the implementation-spec workspace. Announce the location; distinguish unrelated
    planning tasks instead of overwriting them.
 4. Update after a material decision or before handoff. On resume compare the
    source baseline and requirement changes before reusing version decisions.
@@ -65,7 +64,7 @@ nodes:
     branch: null
     directory: "01.1-file-research"
     mode: "frontend"
-    design_document: "/path/to/tutorials/workspace/file-research/plan.md"
+    design_document: "/path/to/implementation specifications/workspace/file-research/.plan.md"
     contract_documents:
       - "/path/to/reference/docs/contracts/file-selection.md"
     children: []
@@ -137,7 +136,7 @@ remain visible. Local planning bookkeeping must not be its only source of
 essential decisions. Report the record path separately. Record decisions and
 evidence, not raw deliberation, credentials or private data.
 
-Use the tutorial workspace, not an unrelated production repository. Keep the
+Use the implementation-spec workspace, not an unrelated production repository. Keep the
 record uncommitted. In Git resolve `git rev-parse --git-path info/exclude`,
 preserve existing entries and add a local ignore rule only if needed; verify
 with `git check-ignore` and `git ls-files`. Report already-tracked records rather

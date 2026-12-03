@@ -1,6 +1,6 @@
 # Teaching and Verification
 
-Read before writing a non-trivial existing-project implementation tutorial.
+Read before writing a non-trivial existing-project implementation implementation document.
 This reference governs coding versions in either mode. A selected design V0
 uses the build skill's design-document path; it does not need artificial code
 steps or a replay just to meet implementation criteria.
@@ -26,7 +26,7 @@ capability, preserves explicit invariants, and has a testable freeze. Reuse the
 module's agreed design; identify cross-module versions explicitly rather than
 flattening all modules into one V0–Vn line. Distinguish
 a version from the smaller teaching steps inside it. Do not invent several
-versions for a one-method change or collapse a large roadmap into one tutorial.
+versions for a one-method change or collapse a large roadmap into one implementation document.
 
 ## One Connected Step
 
@@ -65,7 +65,7 @@ checkpoint. Replacing one method is not by itself proof of feature completion.
 New files must include full imports and definitions. Full method replacements
 must show the signature and body, plus exact module-level import edits. Avoid
 free-floating indented fragments. Refer to unchanged code by verified path and
-symbol; every new helper must be implemented in the tutorial. A protocol stub
+symbol; every new helper must be implemented in the implementation document. A protocol stub
 is acceptable only as a declared interface with its required concrete
 implementation supplied before the runnable checkpoint.
 
@@ -76,7 +76,7 @@ logic in a detached final code section.
 
 ## Code Examples First, Test Guidance Second
 
-The tutorial is an implementation lesson. For every required change, write a
+The implementation document is an implementation lesson. For every required change, write a
 numbered code step that the reader can apply in sequence:
 
 ```text
@@ -161,7 +161,7 @@ If the version promises an HTTP feature, cover its actual route, service,
 repository, response schema, user scope, and required persistence changes.
 If it promises a worker feature, cover the actual entrypoint, selection/claim,
 state writes, and relevant retry/shutdown semantics. Cover only what is needed;
-do not turn every tutorial into a deployment manual.
+do not turn every implementation document into a deployment manual.
 
 One business action requiring atomic writes must use the actual transaction
 owner across its repositories. An ORM definition alone does not migrate an
@@ -191,7 +191,7 @@ Report commands and actual results separately from suggested user commands.
 State exactly what mocks, dialect substitutions, or unavailable services leave
 unproven. Inspect the verification diff for undocumented fixes. Remove only
 the temporary artifacts created by this task. Never claim the production
-feature was implemented because the tutorial replay passed.
+feature was implemented because the implementation document replay passed.
 
 Follow the writing progress guide loaded by the build skill: keep actual
 step/check state and detailed results in local records, and retain them when

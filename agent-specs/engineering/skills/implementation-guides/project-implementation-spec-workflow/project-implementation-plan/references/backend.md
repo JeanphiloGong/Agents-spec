@@ -2,7 +2,7 @@
 
 Use for service, worker, domain, and persistence capabilities in the existing
 project. Derive the module boundary from one coherent business responsibility,
-not one tutorial module per architectural layer.
+not one implementation module per architectural layer.
 
 ## V0: Discuss the Business Contract and Produce the Module Design
 
@@ -30,7 +30,7 @@ Settle the decisions that affect implementation:
   genuine model differences; do not copy the same object into every layer.
 
 Deliver the V0 design plus complete applicable contract documents with the
-tutorial's reference project. For persistent data, define relationships, field
+implementation document's reference project. For persistent data, define relationships, field
 meaning and types, nullability, keys, constraints, relevant indexes and
 lifecycle. HTTP/RPC contracts define consumers, inputs/outputs, identity and
 authorization, errors and examples. Explain required transaction, concurrency
