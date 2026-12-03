@@ -34,16 +34,9 @@ Persist execution state locally; keep the implementation document independent of
 
 ## Specification boundary
 
-The version `.plan.md` is the build contract. Read the root and module `.plan.md`
-first, then verify that the selected version exists, its baseline is available,
-and every output is declared. Build may create or update only files listed in
-that manifest. It must not add modules, versions, `.plan.md` files or API
-endpoints during drafting. A missing or contradictory plan is a reviewable spec
-problem and must be reported before writing.
-
-Create `api.md` only when `api_status` says this version implements an API.
-Future or illustrative endpoints belong in the plan's exclusions or handoff,
-never in an implemented API document.
+Read the root and module `.plan.md` for context and verify the selected version's
+baseline. Build the documents listed under `files` in the version `.plan.md`.
+When the list includes `api.md`, document the API changes delivered by that version.
 
 ## When to Use
 

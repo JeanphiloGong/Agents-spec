@@ -66,15 +66,12 @@ architecture; neither forces DDD or a second client/API family.
 
 Review the four layers in order. The root `.plan.md` must point to existing
 module and version paths. Each module `.plan.md` must match its declared child
-nodes. Each version `.plan.md` must declare the files that exist and the
-dependencies that precede it. Generated documents must stay inside that
-manifest.
+nodes. For a built version, compare the delivered documents with the `files`
+list in its `.plan.md` and check `api.md` against that version's implementation.
 
 Check stable IDs separately from display outlines, ensure dependency waves are
 acyclic and executable, and verify that the current pointer names a real
-version. `api.md` may describe only an API delivered by that version. Missing
-API implementation, undeclared generated files, a version depending on a later
-freeze or a plan stored as `plan.md` are structural findings.
+version.
 
 ## When to Use
 

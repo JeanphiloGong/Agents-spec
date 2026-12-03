@@ -53,7 +53,7 @@ Update only the selected version `.plan.md` with:
 - included and explicitly excluded boundaries
 - exact files and symbols the build will discuss or modify
 - dependencies and required freeze evidence
-- API status, with endpoint ownership only when this version implements it
+- API changes delivered by the version, when applicable
 - contract documents required by the bounded business flow
 - ordered implementation steps and immediate checks
 - acceptance evidence, freeze condition and next-version handoff
@@ -67,7 +67,6 @@ Use this shape:
 - kind: implementation
 - baseline: V1 freeze `<commit-or-document>`
 - files: [implementation-spec.md, api.md]
-- api_status: implemented-by-this-version
 
 ## Goal
 
@@ -88,11 +87,6 @@ Use this shape:
 ## Freeze and next handoff
 ```
 
-`api.md` is planned only when the version actually delivers an API contract.
-Use `api_status: none` for design or domain-only versions and
-`planned-for-later` when a future interface is mentioned without claiming it
-exists. A future endpoint list is not an implemented API.
-
 ## Operating loop
 
 1. Recover the agreed scope, language, mode and selected node. Separate user
@@ -106,8 +100,8 @@ exists. A future endpoint list is not an implemented API.
    rather than creating an untracked directory.
 4. Define the version's smallest observable capability. State what the reader
    can do before and after this version, what it reuses and what remains later.
-5. Derive exact document outputs and API status from that capability. Every
-   required document must have an owner, consumer and acceptance evidence.
+5. List the document outputs in the selected version's `files` list, including
+   `api.md` when the version adds or changes an API.
 6. Choose an implementation path from the business operation and existing code.
    For a rule-heavy backend, explain the core objects, invariants and state
    transitions before the methods that enforce them. Then order orchestration,
@@ -140,7 +134,6 @@ agreed implementation-first V0 by its declared `kind`.
 ## Boundaries
 
 - Do not initialize or renumber the specification tree.
-- Do not invent API behavior to fill a file list.
 - Do not defer required current-version behavior to an unnamed future version.
 - Do not modify production source while planning.
 - Do not create compatibility aliases for the removed implementation document skill name.
@@ -148,7 +141,7 @@ agreed implementation-first V0 by its declared `kind`.
 ## Handoff
 
 The output is the selected `.plan.md`, plus a concise report of baseline,
-selected node, dependencies, files, API status, acceptance and unresolved
+selected node, dependencies, files, acceptance and unresolved
 questions. The next invocation is `project-implementation-build` for the exact
 version, or `project-implementation-review` when the plan itself needs review.
 

@@ -1,6 +1,6 @@
 ---
 name: project-implementation-spec
-description: v0.1.2 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the correct specification root, creating all planned version directories, hidden .plan.md files and the declared document manifest before detailed planning.
+description: v0.1.3 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the specification root, creating all planned version directories and seeding their .plan.md files.
 ---
 
 # Project Implementation Spec
@@ -15,7 +15,7 @@ specification.
 
 This skill owns structure initialization. It freezes the root, module and
 version tree, stable IDs, display outlines, dependency edges, implementation
-waves and declared file manifest. It does not write implementation lessons,
+waves and version plans. It does not write implementation lessons,
 choose unresolved business rules, or invent runtime APIs.
 
 ## Output tree
@@ -42,7 +42,7 @@ lives alongside production source, use `implementation-spec/` under that
 repository's Git root. When the destination is dedicated to the specification,
 use its Git root directly, even if the source lives in another repository.
 For an existing specification, reuse its established root. Preserve existing
-README content and resolve manifest paths relative to the selected root.
+README content and resolve module and version paths relative to the selected root.
 
 After selecting the root, create the requested specification tree:
 
@@ -66,30 +66,7 @@ Every module and version directory receives a tracked `.plan.md`, hidden by
 filename but intentionally committed. A version may begin as a roadmap
 placeholder, but its goal, kind, predecessor and expected outputs must be
 recorded. Do not stop after creating V0 when the later implementation versions
-are already implied by the request. Generated documents are created only when
-their version manifest declares them.
-
-A version manifest distinguishes files required by the version from files that
-are merely possible later outputs:
-
-```yaml
-versions:
-  - id: identity-wallet/gitea-user-identity/V2
-    kind: implementation
-    directory: 02-identity-wallet/01-gitea-user-identity/v2
-    files:
-      - .plan.md
-      - implementation-spec.md
-      - api.md
-    api_status: implemented-by-this-version
-    depends_on:
-      - identity-wallet/gitea-user-identity/V1
-```
-
-Use `api_status: none` for a design or domain-only version, and
-`api_status: planned-for-later` when the plan names a future interface without
-claiming that it exists. `api.md` is declared only for a version that owns an
-API contract. Build must not create undeclared files.
+are already implied by the request.
 
 ## Root `.plan.md` contract
 
@@ -99,7 +76,7 @@ The root plan records the frozen map, not detailed code steps. It contains:
 - module and leaf nodes with stable semantic IDs, display outlines and paths
 - `kind: composite|leaf`, parent and required/alternative/conditional path
 - branch groups and selected branches where a fork exists
-- version IDs, version kinds, declared files and API status
+- version IDs and links to their `.plan.md` files
 - dependency edges and topological implementation waves
 - current execution pointer and explicitly deferred scope
 - shared contract owners and links to actual source authorities
@@ -115,9 +92,10 @@ invariants, failure paths, dependencies and local version roadmap. It does not
 repeat the entire root map.
 
 A version plan records the intended work for one leaf version. During spec
-initialization, create this file for every planned V0–Vn version. The later
-`project-implementation-plan` invocation fills the selected version's exact
-symbols, steps and acceptance evidence:
+initialization, create this file for every planned V0–Vn version and list its
+known deliverables under `files`. Include `api.md` in the version that adds or
+changes an API. The plan skill fills in the selected version's exact symbols,
+steps and acceptance evidence.
 
 ```markdown
 # V2 Plan
@@ -126,7 +104,6 @@ symbols, steps and acceptance evidence:
 - kind: implementation
 - baseline: V1 freeze `<commit-or-document>`
 - files: [implementation-spec.md, api.md]
-- api_status: implemented-by-this-version
 
 ## Goal
 
@@ -169,8 +146,8 @@ their downstream versions instead of omitting the rest of the roadmap.
    detail.
 6. Freeze module, leaf and every planned version directory. Add root, module
    and version `.plan.md` files with their ownership, predecessor and status.
-7. Write the root manifest, dependency edges, implementation waves and current
-   pointer. Declare only files that the later build is authorized to produce.
+7. Write the root roadmap with version plan links, dependency edges,
+   implementation waves and the current pointer.
 8. Write README navigation that points to the actual paths and explains the
    spec/build/review lifecycle.
 9. Validate paths, links, YAML examples and duplicate IDs. Report unresolved
@@ -190,7 +167,6 @@ their downstream versions instead of omitting the rest of the roadmap.
 
 Initialization is complete when every frozen node has a stable ID and path, the
 full agreed V0–Vn roadmap exists, each module and planned version has a
-`.plan.md`, the root manifest declares dependencies and files, README navigation
-resolves, and no generated document is falsely marked as implemented. The next
-invocation is `project-implementation-plan` for one selected module or version,
-not for discovering the missing version tree.
+`.plan.md`, the root roadmap records dependencies, each version plan lists its
+known deliverables, and README navigation resolves. Use
+`project-implementation-plan` to detail the selected module or version.

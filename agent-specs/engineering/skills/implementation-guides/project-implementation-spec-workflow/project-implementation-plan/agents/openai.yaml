@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Implementation Plan"
   short_description: "v0.6.1 - Plan the implementation path and checks"
-  default_prompt: "Use $project-implementation-plan to read the frozen implementation-spec tree and update exactly one existing module or version .plan.md with source-backed boundaries, dependencies, API status, implementation steps and acceptance evidence."
+  default_prompt: "Use $project-implementation-plan to read the frozen implementation-spec tree and update exactly one existing module or version .plan.md with source-backed boundaries, dependencies, document outputs, implementation steps and acceptance evidence."
