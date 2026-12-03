@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Implementation Spec"
-  short_description: "v0.1.1 - Initialize the complete spec roadmap"
-  default_prompt: "Use $project-implementation-spec to freeze the implementation-spec tree, stable module and version IDs, hidden .plan.md files, dependencies, implementation waves and declared document manifest before detailed planning."
+  short_description: "v0.1.2 - Initialize the complete spec roadmap"
+  default_prompt: "Use $project-implementation-spec to select the specification root and freeze the complete module and version tree, hidden .plan.md files, dependencies, implementation waves and declared document manifest."

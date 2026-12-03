@@ -1,6 +1,6 @@
 ---
 name: project-implementation-spec
-description: v0.1.1 - Initialize a complete in-scope implementation specification for an existing project. Use when creating the implementation-spec tree, module boundaries, all planned version directories, hidden .plan.md files and declared document manifest before detailed planning.
+description: v0.1.2 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the correct specification root, creating all planned version directories, hidden .plan.md files and the declared document manifest before detailed planning.
 ---
 
 # Project Implementation Spec
@@ -20,10 +20,34 @@ choose unresolved business rules, or invent runtime APIs.
 
 ## Output tree
 
-Create the requested specification root, normally `implementation-spec/`:
+Select the specification root before creating files. There are two supported
+repository modes:
 
 ```text
-implementation-spec/
+production code repository
+└── implementation-spec/
+    ├── README.md
+    ├── .plan.md
+    └── modules and versions
+
+dedicated implementation-spec repository
+├── README.md
+├── .plan.md
+└── modules and versions
+```
+
+Use the requested destination when explicit. Otherwise, use the destination
+repository's README and layout to identify its purpose. When the specification
+lives alongside production source, use `implementation-spec/` under that
+repository's Git root. When the destination is dedicated to the specification,
+use its Git root directly, even if the source lives in another repository.
+For an existing specification, reuse its established root. Preserve existing
+README content and resolve manifest paths relative to the selected root.
+
+After selecting the root, create the requested specification tree:
+
+```text
+<specification-root>/
 ├── README.md
 ├── .plan.md
 ├── contracts/
@@ -130,23 +154,26 @@ their downstream versions instead of omitting the rest of the roadmap.
 
 ## Operating loop
 
-1. Identify the existing source repository, requested specification root and
-   baseline revision. Read project rules and preserve existing files.
+1. Identify the existing source repository, specification repository and
+   baseline revision. Classify the current checkout as a production code
+   repository or a dedicated specification repository. Read project rules and
+   preserve existing files.
 2. Inspect the requested capability broadly enough to identify composite nodes,
    bounded leaves, shared contracts and genuine alternatives.
 3. Assign stable IDs and display outlines independently. Keep ordinary required
    children numeric and use alphabetic branch labels only for forks.
-4. Derive the complete local version line for every selected leaf. Usually this
+4. Select the specification root using the destination rules above.
+5. Derive the complete local version line for every selected leaf. Usually this
    includes a design V0 and the implementation versions needed to reach the
    requested capability. Stop at the agreed scope, not at the first unresolved
    detail.
-5. Freeze module, leaf and every planned version directory. Add root, module
+6. Freeze module, leaf and every planned version directory. Add root, module
    and version `.plan.md` files with their ownership, predecessor and status.
-6. Write the root manifest, dependency edges, implementation waves and current
+7. Write the root manifest, dependency edges, implementation waves and current
    pointer. Declare only files that the later build is authorized to produce.
-7. Write README navigation that points to the actual paths and explains the
+8. Write README navigation that points to the actual paths and explains the
    spec/build/review lifecycle.
-8. Validate paths, links, YAML examples and duplicate IDs. Report unresolved
+9. Validate paths, links, YAML examples and duplicate IDs. Report unresolved
    decisions instead of filling them with guessed implementation details.
 
 ## Boundaries
@@ -154,6 +181,8 @@ their downstream versions instead of omitting the rest of the roadmap.
 - Do not write `implementation-spec.md`, `api.md` or contract bodies as part of
   initialization unless the user explicitly requests a same-turn build.
 - Do not create production code, migrations, routes or external services.
+- Do not create a nested `implementation-spec/` when the current repository is
+  already a dedicated specification repository.
 - Do not rename or reorganize an existing specification without explicit scope.
 - Do not create compatibility aliases for old skill or directory names.
 

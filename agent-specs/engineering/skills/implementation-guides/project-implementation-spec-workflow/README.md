@@ -1,6 +1,6 @@
 # Project Implementation Specification Workflow
 
-Versions: **v0.1.1** (spec); **v0.6.0** (plan); **v0.3.0** (build); **v0.4.0** (review).
+Versions: **v0.1.2** (spec); **v0.6.0** (plan); **v0.3.0** (build); **v0.4.0** (review).
 
 This package creates an implementation specification for an existing project.
 The documents can be written as clear, step-by-step guidance for beginners,
@@ -10,7 +10,7 @@ while the package itself presents an auditable engineering structure.
 
 ```text
 project-implementation-spec
-  → initialize implementation-spec/, modules, versions and .plan.md files
+  → select the specification root and initialize modules, versions and .plan.md files
 project-implementation-plan
   → fill one existing module or version .plan.md against real source
 project-implementation-build
@@ -29,6 +29,11 @@ project-implementation-review
 | The specification or built version needs acceptance | [review](project-implementation-review/SKILL.md) | Findings and readiness verdict for the four layers |
 
 ## File ownership
+
+In a production code repository, the specification root defaults to
+`implementation-spec/`. In a dedicated specification repository, the Git
+repository root is the specification root. All module and version paths are
+relative to the selected root.
 
 - `README.md` is reader navigation.
 - `.plan.md` is the tracked agent and engineer planning contract.
