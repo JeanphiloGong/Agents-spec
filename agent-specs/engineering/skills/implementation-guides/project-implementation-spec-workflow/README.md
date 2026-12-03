@@ -1,6 +1,6 @@
 # Project Implementation Specification Workflow
 
-Versions: **v0.1.0** (spec); **v0.6.0** (plan); **v0.3.0** (build); **v0.4.0** (review).
+Versions: **v0.1.1** (spec); **v0.6.0** (plan); **v0.3.0** (build); **v0.4.0** (review).
 
 This package creates an implementation specification for an existing project.
 The documents can be written as clear, step-by-step guidance for beginners,
@@ -23,7 +23,7 @@ project-implementation-review
 
 | Situation | Skill | Deliverable |
 | --- | --- | --- |
-| No specification tree exists | [spec](project-implementation-spec/SKILL.md) | Root, module and version directories, hidden `.plan.md` files, manifest and navigation |
+| No specification tree exists | [spec](project-implementation-spec/SKILL.md) | Complete in-scope module/version tree, hidden `.plan.md` files, manifest and navigation |
 | A frozen module or version needs concrete planning | [plan](project-implementation-plan/SKILL.md) | One source-backed `.plan.md` with boundaries, files, dependencies, API status and acceptance |
 | An approved version plan is ready | [build](project-implementation-build/SKILL.md) | Declared `implementation-spec.md`, `api.md`, contracts and executable guidance |
 | The specification or built version needs acceptance | [review](project-implementation-review/SKILL.md) | Findings and readiness verdict for the four layers |
@@ -37,10 +37,12 @@ project-implementation-review
 - `api.md` exists only in a version that implements an API.
 - `design-and-contracts.md` records the design and contract state when declared.
 
-The root `.plan.md` freezes the tree and implementation waves. Module plans own
-boundaries and local roadmaps. Version plans own exact document outputs and
-acceptance. Build never invents structure while writing. Review checks all four
-layers against the actual source baseline.
+The root `.plan.md` freezes the complete in-scope tree, version roadmap and
+implementation waves. Module plans own boundaries and local roadmaps. Version
+plans exist for every planned V0–Vn and own exact document outputs and
+acceptance. Plan deepens one existing version at a time. Build never invents
+structure while writing. Review checks all four layers against the actual source
+baseline.
 
 ## Hierarchy
 

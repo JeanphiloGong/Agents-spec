@@ -1,6 +1,6 @@
 ---
 name: project-implementation-spec
-description: v0.1.0 - Initialize a versioned implementation specification for an existing project. Use when creating the implementation-spec tree, module boundaries, version directories, hidden .plan.md files and declared document manifest before detailed planning.
+description: v0.1.1 - Initialize a complete in-scope implementation specification for an existing project. Use when creating the implementation-spec tree, module boundaries, all planned version directories, hidden .plan.md files and declared document manifest before detailed planning.
 ---
 
 # Project Implementation Spec
@@ -36,10 +36,14 @@ implementation-spec/
             └── design-and-contracts.md
 ```
 
-Create later version directories only when the structure has been agreed. Every
-module and version directory receives a tracked `.plan.md`, hidden by filename
-but intentionally committed. Generated documents are created only when their
-version manifest declares them.
+For the requested capability, evaluate the complete implementation path during
+initialization and create every version that belongs to that agreed scope.
+Every module and version directory receives a tracked `.plan.md`, hidden by
+filename but intentionally committed. A version may begin as a roadmap
+placeholder, but its goal, kind, predecessor and expected outputs must be
+recorded. Do not stop after creating V0 when the later implementation versions
+are already implied by the request. Generated documents are created only when
+their version manifest declares them.
 
 A version manifest distinguishes files required by the version from files that
 are merely possible later outputs:
@@ -86,7 +90,10 @@ A module plan records its boundary, child leaves, owner, inputs and outputs,
 invariants, failure paths, dependencies and local version roadmap. It does not
 repeat the entire root map.
 
-A version plan records the exact work for one leaf version:
+A version plan records the intended work for one leaf version. During spec
+initialization, create this file for every planned V0–Vn version. The later
+`project-implementation-plan` invocation fills the selected version's exact
+symbols, steps and acceptance evidence:
 
 ```markdown
 # V2 Plan
@@ -114,10 +121,12 @@ A version plan records the exact work for one leaf version:
 ## Handoff to the next version
 ```
 
-The plan skill fills these records after this skill has created them. A spec
-initialization may leave unresolved decisions explicitly marked as open, but it
-must not silently select behavior that changes data, authorization, timing or
-API semantics.
+The spec skill owns the complete version roadmap and file skeletons. The plan
+skill deepens one existing version plan. A spec initialization may leave
+unresolved decisions explicitly marked as open, but it must not silently select
+behavior that changes data, authorization, timing or API semantics. If an open
+decision changes the version boundary, record the affected alternatives and
+their downstream versions instead of omitting the rest of the roadmap.
 
 ## Operating loop
 
@@ -127,13 +136,17 @@ API semantics.
    bounded leaves, shared contracts and genuine alternatives.
 3. Assign stable IDs and display outlines independently. Keep ordinary required
    children numeric and use alphabetic branch labels only for forks.
-4. Freeze module, leaf and version directories. Add root, module and version
-   `.plan.md` files with their ownership and status.
-5. Write the root manifest, dependency edges, implementation waves and current
+4. Derive the complete local version line for every selected leaf. Usually this
+   includes a design V0 and the implementation versions needed to reach the
+   requested capability. Stop at the agreed scope, not at the first unresolved
+   detail.
+5. Freeze module, leaf and every planned version directory. Add root, module
+   and version `.plan.md` files with their ownership, predecessor and status.
+6. Write the root manifest, dependency edges, implementation waves and current
    pointer. Declare only files that the later build is authorized to produce.
-6. Write README navigation that points to the actual paths and explains the
+7. Write README navigation that points to the actual paths and explains the
    spec/build/review lifecycle.
-7. Validate paths, links, YAML examples and duplicate IDs. Report unresolved
+8. Validate paths, links, YAML examples and duplicate IDs. Report unresolved
    decisions instead of filling them with guessed implementation details.
 
 ## Boundaries
@@ -146,8 +159,9 @@ API semantics.
 
 ## Completion
 
-Initialization is complete when every frozen node has a stable ID and path, each
-module and version has a `.plan.md`, the root manifest declares dependencies and
-files, README navigation resolves, and no generated document is falsely marked
-as implemented. The next invocation is `project-implementation-plan` for one
-module or version.
+Initialization is complete when every frozen node has a stable ID and path, the
+full agreed V0–Vn roadmap exists, each module and planned version has a
+`.plan.md`, the root manifest declares dependencies and files, README navigation
+resolves, and no generated document is falsely marked as implemented. The next
+invocation is `project-implementation-plan` for one selected module or version,
+not for discovering the missing version tree.
