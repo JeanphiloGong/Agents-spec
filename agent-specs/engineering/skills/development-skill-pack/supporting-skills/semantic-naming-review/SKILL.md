@@ -24,7 +24,7 @@ creates, projects, records, or mutates something.
 - A user asks whether production names should match a reference or tutorial.
 - A review finds names that hide side effects, failure behavior, or data flow.
 - A refactor changes a helper's responsibility and the old name may now lie.
-- A tutorial or reference-core checkpoint needs names that teach the operation.
+- A tutorial or runnable reference example needs names that teach the operation.
 - A production mapping pass needs to compare reference names with existing
   project conventions.
 
@@ -145,7 +145,7 @@ def validate_graph(dependencies): ...
 | "`get_` is harmless." | `get_` hides validation, creation, blocking, or mutation semantics. |
 | "Private helper names do not matter." | Private helpers are where readers build the main-flow model. |
 | "We should rename everything now." | Naming changes need tight scope or review becomes noisy. |
-| "The reference-core name must replace production naming." | Production conventions and public contracts may justify a different name. |
+| "The reference example's name must replace production naming." | Production conventions and public contracts may justify a different name. |
 
 ## Red Flags
 

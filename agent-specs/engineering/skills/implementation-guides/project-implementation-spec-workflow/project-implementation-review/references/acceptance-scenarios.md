@@ -85,8 +85,8 @@ missing edit to the implementation document before replaying. Preserve the user'
 Prompt: "Extract this queue mechanism as a standalone learning project, then
 teach it from first principles."
 
-Expected: choose reference-core and, when appropriate, from-scratch rather
-than forcing real-project implementation document integration. Existing packages stay intact.
+Expected: identify the standalone project and first-principles guide as
+outside the review scope for an existing project's implementation specification.
 
 ## Records: Resume Without Replanning
 

@@ -283,4 +283,3 @@ it must remain understandable without the records.
   a requirement and approval where applicable.
 - Never embed credentials or use production connection settings for tests.
 - Preserve user changes and clean up only artifacts created by this task.
-- Do not require reference-core or from-scratch installation to use this skill.
