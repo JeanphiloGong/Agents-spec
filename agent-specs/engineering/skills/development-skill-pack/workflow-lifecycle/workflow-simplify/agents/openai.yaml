@@ -1,4 +1,0 @@
-interface:
-  display_name: "Workflow Simplify"
-  short_description: "v0.1.1 - Simplify working code with evidence-backed helpers"
-  default_prompt: "Use $workflow-simplify to reduce complexity in this working code, extracting helpers only when current evidence justifies them."

@@ -9,7 +9,7 @@ the package README files explain when to use each group.
 | Package | Purpose |
 | --- | --- |
 | [`find-skills`](find-skills/SKILL.md) | Discover and evaluate community skills through Vercel's Skills CLI. |
-| [`development-skill-pack`](development-skill-pack/README.md) | General development lifecycle skills imported as a curated local pack. |
+| [`development-skill-pack`](development-skill-pack/README.md) | Supporting skills for development tasks. |
 | [`implementation-guides`](implementation-guides/README.md) | Skills for structuring, planning, writing, and reviewing versioned implementation specifications. |
 | [`delivery-workflow`](delivery-workflow/README.md) | Skills for issue traceability, commits, PR/MR publishing, reviews, and releases. |
 | [`engineering-communication`](engineering-communication/README.md) | Skills for engineering diagrams, HTML reports, and business-readable work summaries. |

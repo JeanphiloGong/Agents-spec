@@ -321,9 +321,8 @@ Canonical body:
 docs: require code-local skeletons before non-trivial builds
 
 ## Problem
-`workflow-build` accepts prose-only skeletons, so an agent can start a
-non-trivial implementation before exposing its control flow and invariants in
-the code context.
+A prose-only skeleton can leave control flow and invariants unclear when
+a non-trivial implementation begins.
 
 ## Scope
 - Require a code-local skeleton before non-trivial implementation.

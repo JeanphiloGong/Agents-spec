@@ -47,7 +47,7 @@ Implications:
 - `git-commit-skill` is the closer for each verified save point.
 - If implementation drifted materially from the tracked issue or approved
   scope, repair traceability before commit execution.
-- If a feature was built through `workflow-build`, preserve the slice boundary
+- If a feature was built in slices, preserve each slice boundary
   unless the slice is too small to review or revert on its own.
 
 ## Branch And Worktree Check
@@ -121,8 +121,7 @@ for the feature and does not distract from review.
 Use size as a warning signal, not as the only split rule.
 
 Target about 100 changed lines per commit or PR. Changes over about 1000 lines
-should be split. Use the splitting strategies from `workflow-review` when a
-change is too large.
+should be split into independently reviewable changes.
 
 ```text
 ~100 lines  -> Easy to review, easy to revert

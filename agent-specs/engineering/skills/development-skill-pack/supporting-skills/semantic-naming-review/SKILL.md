@@ -30,8 +30,7 @@ creates, projects, records, or mutates something.
 
 **When NOT to use:** broad code review, behavior debugging, API contract design,
 formatting-only cleanup, mass style preference renaming, or public API renames
-without migration planning. Use `workflow-review`, `debugging-and-error-recovery`,
-`api-and-interface-design`, or `deprecation-and-migration` instead.
+without migration planning.
 
 ## The Operating Loop
 
