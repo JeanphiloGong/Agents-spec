@@ -59,7 +59,7 @@ clearly needs another order:
 5. `operations.md` when the reader needs diagnosis, recovery, or intervention
 6. `direction.md` when the reader needs long-lived evolution direction
 
-Keep workflow-plan outputs, task lists, issue acceptance checklists, and
+Keep implementation plan outputs, task lists, issue acceptance checklists, and
 one-off execution sequencing out of topic-family docs by default. Use issues,
 PR/MRs, planning artifacts, or comments unless the material has become durable
 project knowledge.

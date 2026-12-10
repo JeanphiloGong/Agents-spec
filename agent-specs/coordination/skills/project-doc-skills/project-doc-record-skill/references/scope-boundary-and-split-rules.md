@@ -19,7 +19,7 @@ before deciding whether to reuse a parent page or create a new local artifact.
   risks that do not belong in the parent
 - the current file is already too broad to stay readable
 
-Do not create a new local document only to archive workflow-plan outputs,
+Do not create a new local document only to archive implementation plan outputs,
 task breakdowns, issue acceptance checklists, or one-off execution sequencing.
 Keep those in issues, PR/MRs, planning artifacts, or comments unless they have
 become durable project knowledge.

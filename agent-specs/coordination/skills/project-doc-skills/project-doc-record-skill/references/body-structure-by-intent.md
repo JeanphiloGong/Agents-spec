@@ -8,7 +8,7 @@ README pages that are not docs landings should explain the layer first and the
 documentation system second. Formal docs should be shaped by their job, not by
 their filename alone.
 
-One document should do one job. Do not archive workflow-plan outputs, issue
+One document should do one job. Do not archive implementation plan outputs, issue
 acceptance checklists, or one-off execution sequencing here by default. If a
 page includes `File Change Plan`, `Execution Order`, `Verification`, or similar
 delivery detail, first route that detail to issues, PR/MRs, or planning

@@ -155,7 +155,7 @@ If both `decision.md` and `current-state.md` exist, they serve different jobs:
 currently true in the system.
 
 Do not create `proposal.md`, `implementation-plan.md`, or similar pending-work
-docs by default. Keep workflow-plan outputs, task lists, issue acceptance
+docs by default. Keep implementation plan outputs, task lists, issue acceptance
 checklists, and one-off execution sequencing in issues, PR/MRs, planning
 artifacts, or comments unless they have become durable project knowledge.
 

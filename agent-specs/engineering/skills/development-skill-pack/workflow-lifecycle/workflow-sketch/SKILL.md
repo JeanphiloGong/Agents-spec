@@ -15,9 +15,8 @@ scaffolding and it is not implementation.
 The goal is to make the agent's implementation model reviewable before code is
 written, then give `workflow-build` a concrete contract to follow.
 
-The sketch is the missing thinking layer between `workflow-plan` and code:
-`workflow-plan` names the slice, `workflow-sketch` explains how the slice should
-work, and `workflow-build` implements inside that contract.
+The approved scope names the slice. The sketch explains how it should work and
+`workflow-build` implements within that contract.
 
 ## When to Use
 
@@ -44,15 +43,12 @@ Identify exactly which planned slice is being sketched:
 - Read `.agent-runs/<run-id>/plan.yaml` when present.
 - Select one `slice_id`; do not sketch multiple implementation slices in one
   artifact.
-- If no run exists and implementation is expected, ask for
-  `workflow-plan-record` to record the approved plan before sketching.
-
-Do not create or rewrite `plan.yaml`. Plan recording belongs to
-`workflow-plan-record`.
+- When a recorded plan is unavailable, use the approved version plan or slice
+  scope supplied by the user. Choose a run ID for the requested sketch.
 
 ### Step 2: Read the Source Plan Slice
 
-Extract the slice boundary from the recorded plan:
+Extract the slice boundary from the approved input:
 
 - `goal`: the one-sentence slice outcome
 - `scope`: what is in and out for this task run
@@ -207,8 +203,6 @@ The template is not optional prose. It is the contract consumed by
 
 - If the plan slice is too broad, split the slice in the sketch and mark the
   original as too large for one build pass.
-- If the run has no recorded plan and implementation is expected, ask for
-  `workflow-plan-record`; do not backfill `plan.yaml`.
 - If target ownership is unclear after reading the code, record the competing
   owners and ask before implementation.
 - If the sketch requires a new abstraction, put it in `helper_budget.allowed`
@@ -226,11 +220,7 @@ The template is not optional prose. It is the contract consumed by
 Good sequence:
 
 ```text
-$workflow-plan
-  -> full human-readable implementation plan
-
-$workflow-plan-record
-  -> .agent-runs/<run-id>/plan.yaml
+Approved version plan or slice scope
 
 $workflow-sketch <slice-id>
   -> .agent-runs/<run-id>/sketches/<slice-id>.yaml
@@ -258,7 +248,7 @@ exist before build so the implementation can be checked against it.
 | "I can just implement and explain afterward." | The point is to externalize the implementation model before code can drift. |
 | "Comments in the code are enough." | Code comments are implementation. The sketch is an external contract that can be reviewed before edits. |
 | "The plan already has tasks." | A plan names slices. A sketch explains the model, ownership, invariants, and allowed implementation shape for one slice. |
-| "I can create the missing plan.yaml here." | Recording a plan is owned by `workflow-plan-record`; sketching should not invent or backfill the plan artifact. |
+| "I can create the missing plan.yaml here." | Use the approved scope as input to the sketch. |
 | "I'll keep the sketch short by omitting forbidden changes." | Forbidden changes are how the build phase avoids scope expansion. |
 | "I'll list broad modules so build has flexibility." | Broad targets make check meaningless. Use concrete files or stop until ownership is known. |
 | "Helper budget can be decided during build." | Helper budget is a pre-build constraint; otherwise abstractions appear by momentum. |
@@ -341,7 +331,7 @@ Report:
 - Do not store secrets, credentials, or private data in task-run artifacts.
 - Do not let the sketch become a transcript dump; write the implementation
   model, not the conversation.
-- Do not create or rewrite `plan.yaml`; use `workflow-plan-record` for that.
+- Keep the approved plan read-only.
 
 ## References
 

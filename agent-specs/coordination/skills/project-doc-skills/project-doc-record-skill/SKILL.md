@@ -59,7 +59,7 @@ Typical requests sound like:
 - "should this be a new child doc or an update to the parent doc?"
 - "record the stable system direction that future maintainers need to know"
 
-Do not use this skill to archive `workflow-plan` outputs, task breakdowns,
+Do not use this skill to archive implementation plan outputs, task breakdowns,
 one-off implementation plans, issue acceptance checklists, or transient
 execution sequencing. Keep that material in issues, PR/MR descriptions,
 planning artifacts, or comments unless it has become stable system knowledge,
@@ -412,7 +412,7 @@ planning note
   that would erase scope boundaries.
 - Do not sacrifice durable local risks or stable child-scope knowledge just to
   reduce file count.
-- Do not archive `workflow-plan` task lists, one-off implementation plans, issue
+- Do not archive implementation plan task lists, one-off implementation plans, issue
   acceptance checklists, or transient execution sequencing in repository docs by
   default.
 - Do not use root `docs/` for local module detail unless the knowledge is
@@ -522,7 +522,7 @@ planning note
   control labels, template keys, or review fields.
 - Verify that operator planning labels were translated into natural document
   sections instead of being copied into the final page.
-- Verify that `workflow-plan` outputs, task lists, issue acceptance checklists,
+- Verify that implementation plan outputs, task lists, issue acceptance checklists,
   and transient implementation sequencing stayed in issues, PR/MRs, planning
   artifacts, or comments unless they became durable project knowledge.
 - Verify that the resulting page has the minimum linkage needed to be

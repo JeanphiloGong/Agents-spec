@@ -1,6 +1,6 @@
 ---
 name: issue-gate-skill
-description: v0.1.23 - Check, draft, create, and link concise GitHub or GitLab issues for tracked work. Use when turning approved workflow-plan tasks into mapped issue-backed acceptance work items, confirming canonical issue traceability before implementation or commit preparation, targeting canonical repos, or producing commit Refs output.
+description: v0.1.23 - Check, draft, create, and link concise GitHub or GitLab issues for tracked work. Use when turning approved implementation plan tasks into mapped issue-backed acceptance work items, confirming canonical issue traceability before implementation or commit preparation, targeting canonical repos, or producing commit Refs output.
 ---
 
 # Issue Gate Skill
@@ -10,7 +10,7 @@ description: v0.1.23 - Check, draft, create, and link concise GitHub or GitLab i
 Keep meaningful tracked work connected to the canonical issue that explains
 purpose, scope, acceptance, and commit traceability. This skill checks whether
 the right GitHub or GitLab issue already exists, drafts the shortest
-decision-ready issue when it is missing, maps approved workflow-plan tasks into
+decision-ready issue when it is missing, maps approved implementation plan tasks into
 issue-backed
 acceptance units, and emits the deterministic `Refs` bridge used by
 `git-commit-skill`.
@@ -25,7 +25,7 @@ or create action would otherwise be guessed.
 - A repository expects meaningful work to be traceable to an issue.
 - The agent needs to confirm whether the canonical issue already exists.
 - A missing issue needs a draft or create plan before implementation.
-- Approved `workflow-plan` tasks need issue-backed acceptance mapping.
+- Approved implementation plan tasks need issue-backed acceptance mapping.
 - Commit preparation needs a verified `Refs` line.
 - Work should target the upstream or canonical issue repo instead of a fork.
 
@@ -83,7 +83,7 @@ Use this skill for requests such as:
 - "commit 前帮我确认 issue，并给我一行 `Refs`"
 - "这个改动是给 upstream 的，不要在 fork 里重复建 issue"
 - "根据当前分支和改动范围，自动帮我起一个 issue 草稿"
-- "把 workflow-plan 里的可验收 task 转成 issue 草稿"
+- "把实施计划里的可验收 task 转成 issue 草稿"
 
 ## Input Policy (Auto-First)
 
@@ -113,7 +113,7 @@ One of:
 - `repo_override`: explicit `<owner>/<repo>` or `<group>/<repo>` issue target
 - `audience_profile`: `leadership|cross_functional|engineering_only`
 - `issue_level`: `parent_requirement|delivery_task|implementation_task`
-- `plan_task_handoff`: approved workflow-plan task list with acceptance and
+- `plan_task_handoff`: approved implementation plan task list with acceptance and
   verification details
 - `task_issue_policy`: `per_deliverable_task|grouped_by_phase|reuse_parent_only`
 
@@ -159,7 +159,7 @@ One of:
 
 ## Plan Task Handoff
 
-- When an approved `workflow-plan` task list is supplied, treat it as issue
+- When an approved implementation plan task list is supplied, treat it as issue
   source material, not as a repository documentation artifact.
 - Validate that each issue-ready task has a clear outcome, acceptance criteria,
   verification method, and dependency notes before drafting issues from it.
@@ -568,7 +568,7 @@ Read `references/issue-templates.md` when you need:
   duplicate.
 - If no issue exists, resolve `change_type` and apply the required
   `<prefix>: <short title>` rule before dry-run preview or creation.
-- If an approved `workflow-plan` task list is supplied, emit `Plan Task Issue
+- If an approved implementation plan task list is supplied, emit `Plan Task Issue
   Mapping` before deciding parent-only versus child issues.
 - If plan tasks are independently reviewable, assignable, and verifiable,
   prefer child or grouped child issues; if they are preparatory or inseparable,
@@ -623,7 +623,7 @@ happy-path example of the full required flow.
   is documented.
 - A new title passes the prefix rule but uses vague wording such as "improve",
   "align", "optimize", or "clarify" without a concrete object and outcome.
-- `Plan Task Issue Mapping` is missing when `workflow-plan` tasks were
+- `Plan Task Issue Mapping` is missing when implementation plan tasks were
   supplied.
 - A multi-task plan is parent-only without concrete per-task rationale.
 - A fork-local issue is created while an upstream canonical issue target is
@@ -764,7 +764,7 @@ blank fields or `n/a` placeholders.
   the more likely source of truth.
 - Do not silently create a child issue without showing the draft and creation
   plan in dry-run output first.
-- Do not receive a `workflow-plan` task list and skip `Plan Task Issue Mapping`.
+- Produce `Plan Task Issue Mapping` when the user supplies implementation plan tasks.
 - Do not mark a multi-task plan `child_issue_needed=no` unless every task is
   explicitly mapped to `parent_only` with a concrete rationale.
 - Do not leave required engineering detail stranded in the parent issue body if

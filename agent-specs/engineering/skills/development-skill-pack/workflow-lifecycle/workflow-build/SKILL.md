@@ -54,12 +54,8 @@ When `workflow-sketch` produced a task-run artifact, `workflow-build` is the
 implementation phase for that artifact. It must read the sketch before editing
 code and treat `implementation_contract` as the active boundary.
 
-Required inputs:
-
-```text
-.agent-runs/<run-id>/plan.yaml
-.agent-runs/<run-id>/sketches/<slice-id>.yaml
-```
+Read the sketch at `.agent-runs/<run-id>/sketches/<slice-id>.yaml` and its
+approved source scope. Read `plan.yaml` when the run has one.
 
 Required output:
 
