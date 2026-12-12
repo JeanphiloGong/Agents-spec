@@ -17,7 +17,7 @@ When a task arrives, identify the development phase and apply the corresponding 
 Task arrives
     │
     ├── Vague idea/need refinement? ──→ idea-refine
-    ├── Need a versioned implementation guide? → project-implementation-spec
+    ├── Need a versioned implementation guide? → project-impl-spec
     ├── Implementing code from an approved scope?
     │   ├── UI work? ─────────────────→ frontend-ui-engineering
     │   ├── API work? ────────────────→ api-and-interface-design

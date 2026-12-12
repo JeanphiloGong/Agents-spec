@@ -1,4 +1,0 @@
-interface:
-  display_name: "Project Implementation Review"
-  short_description: "v0.6.0 - Review implementation order and evidence"
-  default_prompt: "Use $project-implementation-review to audit the root, module and version .plan.md files, generated documents, dependency order, contract coverage, implementation boundaries and acceptance evidence against real source."

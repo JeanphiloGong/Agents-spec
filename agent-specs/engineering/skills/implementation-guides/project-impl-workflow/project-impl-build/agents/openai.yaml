@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Impl Build"
+  short_description: "v0.3.1 - Write ordered steps and concise checks"
+  default_prompt: "Use $project-impl-build to read an approved version .plan.md and build only its declared implementation-spec.md, api.md, contracts and executable guidance against real source."

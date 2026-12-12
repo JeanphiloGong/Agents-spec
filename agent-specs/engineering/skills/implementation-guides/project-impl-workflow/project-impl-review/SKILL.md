@@ -1,5 +1,5 @@
 ---
-name: project-implementation-review
+name: project-impl-review
 description: v0.6.0 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, implementation order, contract coverage and acceptance evidence.
 ---
 
@@ -81,7 +81,7 @@ business capability map separately from the technical dependency map.
 Review the four layers in order. The root `.plan.md` must point to existing
 module and version paths. Each module `.plan.md` must match its declared child
 nodes. Apply the
-[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+[document selection rules](../project-impl-plan/SKILL.md#document-selection)
 to the planned changes independently of `files`. Flag omitted or unrelated
 outputs even when the directory matches the list. For a built version, check
 each declared file exists and agrees with the source, implementation steps

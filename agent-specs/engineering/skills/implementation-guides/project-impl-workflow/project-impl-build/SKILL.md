@@ -1,5 +1,5 @@
 ---
-name: project-implementation-build
+name: project-impl-build
 description: v0.5.0 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into ordered implementation steps, API and contract documents, and concise reader checks.
 ---
 
@@ -51,7 +51,7 @@ path.
 Read the root and module `.plan.md` for context and verify the selected version's
 baseline. Build the documents listed under `files` in the version `.plan.md`.
 Check the list against the
-[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+[document selection rules](../project-impl-plan/SKILL.md#document-selection)
 before writing. If the version requires an undeclared document, report the
 missing output and its source evidence to Plan. Keep the approved list intact.
 For each declared contract, cover the applicable details in the table and link

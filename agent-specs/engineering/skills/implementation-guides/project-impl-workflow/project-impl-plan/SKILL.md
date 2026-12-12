@@ -1,5 +1,5 @@
 ---
-name: project-implementation-plan
+name: project-impl-plan
 description: v0.8.0 - Plan one module or leaf version inside an existing implementation specification against real project source. Use when defining a .plan.md boundary, dependencies, contract documents, implementation order and acceptance evidence.
 ---
 
@@ -9,7 +9,7 @@ description: v0.8.0 - Plan one module or leaf version inside an existing impleme
 
 Fill one already-created module or leaf-version `.plan.md` inside an existing
 implementation specification. The structure must already have been initialized
-by `project-implementation-spec`. This skill turns a frozen location into a
+by `project-impl-spec`. This skill turns a frozen location into a
 build-ready plan against the real source repository.
 
 It does not create modules, versions, branches or the specification root. It
@@ -193,8 +193,8 @@ agreed implementation-first V0 by its declared `kind`.
 
 The output is the selected `.plan.md`, plus a concise report of baseline,
 selected node, dependencies, files, acceptance and unresolved
-questions. The next invocation is `project-implementation-build` for the exact
-version, or `project-implementation-review` when the plan itself needs review.
+questions. The next invocation is `project-impl-build` for the exact
+version, or `project-impl-review` when the plan itself needs review.
 
 Read the applicable references for hierarchy, backend/frontend data flow,
 contract writing and local planning records. These are heuristics. The real

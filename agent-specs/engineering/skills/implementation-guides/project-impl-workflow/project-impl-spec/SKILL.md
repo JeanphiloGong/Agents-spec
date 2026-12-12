@@ -1,5 +1,5 @@
 ---
-name: project-implementation-spec
+name: project-impl-spec
 description: v0.1.6 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the specification root, creating all planned version directories and seeding their .plan.md files.
 ---
 
@@ -95,7 +95,7 @@ A leaf owns one complete business behavior. Its version plans record
 independent increments toward that behavior. During spec initialization, create
 this file for every planned V0–Vn version and list its
 known deliverables under `files`. Apply the
-[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+[document selection rules](../project-impl-plan/SKILL.md#document-selection)
 to known changes. For example, seed both `api.md` and `db.md` when a version
 adds an endpoint and a table. Leave uncertain outputs for Plan to resolve
 against source. Create no placeholder documents.
@@ -172,4 +172,4 @@ Initialization is complete when every frozen node has a stable ID and path, the
 full agreed V0–Vn roadmap exists, each module and planned version has a
 `.plan.md`, the root roadmap records dependencies, each version plan lists its
 known deliverables, and README navigation resolves. Use
-`project-implementation-plan` to detail the selected module or version.
+`project-impl-plan` to detail the selected module or version.
