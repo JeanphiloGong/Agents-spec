@@ -1,6 +1,6 @@
 ---
 name: project-implementation-review
-description: v0.4.1 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, implementation order, API claims and acceptance evidence.
+description: v0.6.0 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, implementation order, contract coverage and acceptance evidence.
 ---
 
 # Project Implementation Review
@@ -62,12 +62,31 @@ complete edits and replay evidence as below. Both modes reuse existing project
 architecture; neither forces DDD or a second client/API family.
 
 
+## Business-flow integrity
+
+Review each business behavior across its V0–Vn versions. Confirm that every
+version has a coherent observable increment, a stated completion state, and a
+handoff to the next increment. Confirm that the final `behavior-complete`
+version covers the complete operation, including cross-module persistence,
+external effects, confirmation, and response.
+
+Flag a version that stops at a technical artifact without an observable
+increment, or that claims `behavior-complete` while another required chapter is
+still needed. A technical-only version is acceptable only when it has an
+independent acceptance check and a named downstream consumer. Check the
+business capability map separately from the technical dependency map.
+
 ## Specification consistency
 
 Review the four layers in order. The root `.plan.md` must point to existing
 module and version paths. Each module `.plan.md` must match its declared child
-nodes. For a built version, compare the delivered documents with the `files`
-list in its `.plan.md` and check `api.md` against that version's implementation.
+nodes. Apply the
+[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+to the planned changes independently of `files`. Flag omitted or unrelated
+outputs even when the directory matches the list. For a built version, check
+each declared file exists and agrees with the source, implementation steps
+and related contracts. For example, verify `db.md` against the migration and
+trace nullable columns through the response mapping to `api.md` or `ui.md`.
 
 Check stable IDs separately from display outlines, ensure dependency waves are
 acyclic and executable, and verify that the current pointer names a real
@@ -253,12 +272,12 @@ sibling build skill after identifying the defects.
       later code and test claims agree with that version's contract.
 - [ ] Applicable data-flow and model-boundary trace names values, owners,
       failure stops, and side effects.
-- [ ] Each checkpoint is teachable and reproducible from previous edits.
+- [ ] Each checkpoint is reproducible from the previous edits.
 - [ ] Findings cite concrete evidence and distinguish blockers from preferences.
 - [ ] Verification claims match the checks actually executed.
 - [ ] Review made no unauthorized source or implementation document edits.
 - [ ] Local review evidence identifies current inputs and is ignored/unstaged.
-- [ ] Essential teaching content is not hidden in local records.
+- [ ] Essential implementation guidance is not hidden in local records.
 
 ## Regression Scenarios
 

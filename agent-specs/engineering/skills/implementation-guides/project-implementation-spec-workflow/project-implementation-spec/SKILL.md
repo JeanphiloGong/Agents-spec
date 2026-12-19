@@ -1,6 +1,6 @@
 ---
 name: project-implementation-spec
-description: v0.1.3 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the specification root, creating all planned version directories and seeding their .plan.md files.
+description: v0.1.6 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the specification root, creating all planned version directories and seeding their .plan.md files.
 ---
 
 # Project Implementation Spec
@@ -91,11 +91,14 @@ A module plan records its boundary, child leaves, owner, inputs and outputs,
 invariants, failure paths, dependencies and local version roadmap. It does not
 repeat the entire root map.
 
-A version plan records the intended work for one leaf version. During spec
-initialization, create this file for every planned V0–Vn version and list its
-known deliverables under `files`. Include `api.md` in the version that adds or
-changes an API. The plan skill fills in the selected version's exact symbols,
-steps and acceptance evidence.
+A leaf owns one complete business behavior. Its version plans record
+independent increments toward that behavior. During spec initialization, create
+this file for every planned V0–Vn version and list its
+known deliverables under `files`. Apply the
+[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+to known changes. For example, seed both `api.md` and `db.md` when a version
+adds an endpoint and a table. Leave uncertain outputs for Plan to resolve
+against source. Create no placeholder documents.
 
 ```markdown
 # V2 Plan
@@ -103,7 +106,7 @@ steps and acceptance evidence.
 - id: identity-wallet/gitea-user-identity/V2
 - kind: implementation
 - baseline: V1 freeze `<commit-or-document>`
-- files: [implementation-spec.md, api.md]
+- files: [implementation-spec.md, api.md, db.md]
 
 ## Goal
 
@@ -113,7 +116,7 @@ steps and acceptance evidence.
 
 ## Dependencies
 
-## API delivered by this version
+## Contract changes and document ownership
 
 ## Implementation steps
 

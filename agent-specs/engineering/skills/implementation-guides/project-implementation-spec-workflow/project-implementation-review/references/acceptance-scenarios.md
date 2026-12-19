@@ -14,6 +14,28 @@ Use these cases when evaluating the package. They specify expected behavior,
 not recorded successful model runs. For a live evaluation supply a real source
 fixture, record the chosen skill and output, then compare with these criteria.
 
+## Version document selection
+
+| Prompt | Expected behavior |
+| --- | --- |
+| Initialize a version adding a reminders table and an HTTP endpoint. | Spec seeds `db.md` and `api.md` in `files` without creating either body. |
+| Plan a migration that backfills deadlines without changing the API. | Plan selects `db.md`, links the unchanged API and includes a check for existing rows. |
+| Build the reminders version with only `implementation-spec.md` and `api.md` approved. | Build reports the missing `db.md` to Plan before writing. |
+| Review that version when all approved files exist. | Review flags the omitted database contract even though the files match the plan. |
+| Plan a new multi-state screen using an unchanged API and table. | Plan selects `ui.md` and avoids duplicating the API and database contracts. |
+
+## Business behavior with incremental versions
+
+Prompt: "Plan project creation across wallet authorization, project persistence,
+real Gitea repository creation, contract deployment and chain confirmation."
+
+Expected: keep `create-project` as one business behavior with V0 design and
+multiple implementation versions. Each version has an observable increment,
+completion state and handoff. The final version is the only one marked
+`behavior-complete` and must replay the full local flow. Do not compress every
+integration into one unexplained V1 or present a repository-only step as project
+creation completion.
+
 ## Plan: Versions in a Real Project
 
 Prompt: "Plan implementation versions for deadline reminders in our existing app.

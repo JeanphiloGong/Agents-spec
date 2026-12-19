@@ -1,8 +1,8 @@
 # Implementation specification Hierarchy Reference
 
 Use this reference when a requested implementation document covers more than one independent
-behavior, subsystem or failure path. It defines how to choose the level at
-which V0–Vn should begin.
+behavior, subsystem or failure path. It defines how to choose the business
+behavior boundary and how to stage its V0–Vn increments.
 
 ## Node types
 
@@ -15,13 +15,15 @@ implementation specification
                 └── implementation steps and checks
 ```
 
-- A **chapter** names the user-facing or system-facing capability being taught.
+- A **chapter** names the user-facing or system-facing capability being implemented.
 - A **composite node** groups children and owns their map, boundaries, order and
   dependency edges. It does not receive a local version line.
-- A **leaf node** owns one independently teachable behavior. It receives a
-  `.plan.md` and its own V0–Vn line.
-- A **version** adds one observable capability to the same leaf. It may contain
-  multiple file edits, but they share one behavioral checkpoint.
+- A **leaf node** owns one independently verifiable business behavior. It
+  receives a `.plan.md` and its own V0–Vn roadmap.
+- A **version** adds one coherent observable increment to the same leaf. It may
+  contain multiple file edits, but they share one behavioral checkpoint. The
+  final version is marked `behavior-complete` only when the full behavior runs
+  from input to result.
 
 ## Identity, outline and branches
 
@@ -71,7 +73,9 @@ below the selected route; the branch label never replaces its version line.
 6. Topologically group ready nodes into implementation waves and record the
    current execution pointer.
 7. Select the first leaf whose prerequisites are observable in the source.
-8. Derive that leaf's V0–Vn from its own baseline and contracts.
+8. Derive that leaf's V0–Vn from its own baseline and contracts. Mark each
+   version `intermediate` or `behavior-complete`, and give every intermediate
+   version a concrete handoff to the next increment.
 9. Keep sibling leaves as a roadmap until their prerequisites and current scope
    are intentionally selected.
 

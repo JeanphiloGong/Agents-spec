@@ -1,9 +1,9 @@
 # Project Implementation Specification Workflow
 
-Versions: **v0.1.3** (spec); **v0.6.1** (plan); **v0.3.1** (build); **v0.4.1** (review).
+Versions: **v0.1.6** (spec); **v0.8.0** (plan); **v0.5.0** (build); **v0.6.0** (review).
 
-This package creates an implementation specification for an existing project.
-The documents can be written as clear, step-by-step guidance for beginners,
+This package creates a business-capability-first implementation specification for an existing project.
+The documents can be written as clear, step-by-step guidance for implementers,
 while the package itself presents an auditable engineering structure.
 
 ## Lifecycle
@@ -16,7 +16,7 @@ project-implementation-plan
 project-implementation-build
   → build only the files declared by that version .plan.md
 project-implementation-review
-  → review structure, dependencies, boundaries, API claims and evidence
+  → review structure, dependencies, boundaries, contract coverage and evidence
 ```
 
 ## Choose a skill
@@ -25,7 +25,7 @@ project-implementation-review
 | --- | --- | --- |
 | No specification tree exists | [spec](project-implementation-spec/SKILL.md) | Complete in-scope module/version tree, hidden `.plan.md` files and navigation |
 | A frozen module or version needs concrete planning | [plan](project-implementation-plan/SKILL.md) | One source-backed `.plan.md` with boundaries, files, dependencies and acceptance |
-| An approved version plan is ready | [build](project-implementation-build/SKILL.md) | Declared `implementation-spec.md`, `api.md`, contracts and executable guidance |
+| An approved version plan is ready | [build](project-implementation-build/SKILL.md) | Declared implementation and contract documents with executable guidance |
 | The specification or built version needs acceptance | [review](project-implementation-review/SKILL.md) | Findings and readiness verdict for the four layers |
 
 ## File ownership
@@ -39,14 +39,17 @@ relative to the selected root.
 - `.plan.md` is the tracked agent and engineer planning contract.
 - `implementation-spec.md` is the detailed implementation document produced by
   build when declared by the version plan.
-- `api.md` exists only in a version that implements an API.
+- Select `api.md`, `db.md`, `rpc.md`, `event.md`, `config.md` and `ui.md` by
+  [the changes each version delivers](project-implementation-plan/SKILL.md#document-selection).
+  Reference unchanged contracts without duplicating them.
 - `design-and-contracts.md` records the design and contract state when declared.
 
-The root `.plan.md` freezes the complete in-scope tree, version roadmap and
-implementation waves. Module plans own boundaries and local roadmaps. Version
-plans own the `files` list and acceptance for each V0–Vn. Build reads that list
-to produce the documents. Review checks the delivered documents against the
-version plan and the actual source baseline.
+The root `.plan.md` freezes the complete business-capability tree, version
+roadmap and implementation waves. Module plans own boundaries and local
+roadmaps. Version plans own one observable increment, its `files` list and
+acceptance for each V0–Vn. Build reads that list to produce the documents.
+Review checks the delivered increment and the final behavior completion against
+the actual source baseline.
 
 ## Hierarchy
 

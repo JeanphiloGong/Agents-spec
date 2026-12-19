@@ -1,6 +1,6 @@
 ---
 name: project-implementation-build
-description: v0.3.1 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into ordered implementation steps, API and contract documents, and concise reader checks.
+description: v0.5.0 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into ordered implementation steps, API and contract documents, and concise reader checks.
 ---
 
 # Project Implementation Build
@@ -32,11 +32,31 @@ Also read [the writing progress guide](references/writing-progress.md).
 Persist execution state locally; keep the implementation document independent of these records.
 
 
+## Business-flow completeness
+
+Build the declared version as one coherent increment of its business behavior.
+Before writing steps, locate the increment in the full operation from external
+input through orchestration, domain rules, persistence or external effects to
+the user-observable result. Include every cross-module change required by this
+increment in the declared files and implementation guidance.
+
+Respect the plan's completion state. An intermediate version must state its
+handoff and remaining path. Only a version marked `behavior-complete` may claim
+the full business outcome. Report a boundary defect when the increment has no
+observable result or when a version claims completion without covering the full
+path.
+
 ## Specification boundary
 
 Read the root and module `.plan.md` for context and verify the selected version's
 baseline. Build the documents listed under `files` in the version `.plan.md`.
-When the list includes `api.md`, document the API changes delivered by that version.
+Check the list against the
+[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+before writing. If the version requires an undeclared document, report the
+missing output and its source evidence to Plan. Keep the approved list intact.
+For each declared contract, cover the applicable details in the table and link
+the implementation steps and checks to it. For example, connect `db.md` to
+the migration and show how stored values map to `api.md` response fields.
 
 ## When to Use
 
