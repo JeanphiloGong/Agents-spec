@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Implementation Build"
-  short_description: "v0.5.0 - Write ordered steps and concise checks"
-  default_prompt: "Use $project-implementation-build to read an approved version .plan.md and build only its declared implementation-spec.md, specialized contracts and executable guidance against real source."
+  short_description: "v0.5.1 - Write and verify one approved increment"
+  default_prompt: "Use $project-implementation-build to check the approved version boundary, write only the documents declared in .plan.md and verify the increment without later edits."

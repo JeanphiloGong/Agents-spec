@@ -79,10 +79,10 @@ below the selected route; the branch label never replaces its version line.
 9. Keep sibling leaves as a roadmap until their prerequisites and current scope
    are intentionally selected.
 
-## Split test
+## Business node boundaries
 
-Split a node when at least two of these describe different ownership or
-acceptance boundaries, and the split produces meaningful behavior:
+Create sibling leaves only for separately meaningful business behaviors.
+Look for at least two signs of distinct ownership or acceptance boundaries.
 
 - independent business invariant;
 - different input or output contract;
@@ -91,9 +91,15 @@ acceptance boundaries, and the split produces meaningful behavior:
 - reusable result consumed by another child;
 - independently runnable and freezeable check.
 
-Do not split merely because the code uses different files, classes, tables,
-routes or packages. Those remain ordered steps inside a leaf version when they
-implement one behavior.
+## Version boundaries within a leaf
+
+Apply [version sizing](../../project-implementation-spec/SKILL.md#version-sizing)
+within each behavior. A version can add a new guarantee under the same owner.
+For example, saving and reading a project can precede proving that concurrent
+submissions create only one project. Keep the constraint, caller and conflict
+handling needed for that guarantee together. An extra assertion about the
+same result belongs with the check. File and layer boundaries alone never
+justify a new version.
 
 ## Leaf gate
 

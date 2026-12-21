@@ -1,6 +1,6 @@
 ---
 name: project-implementation-plan
-description: v0.8.0 - Plan one module or leaf version inside an existing implementation specification against real project source. Use when defining a .plan.md boundary, dependencies, contract documents, implementation order and acceptance evidence.
+description: v0.8.1 - Plan one module or leaf version against real project source. Use when checking version boundaries or defining the increment, dependencies, documents and acceptance evidence in an existing .plan.md.
 ---
 
 # Project Implementation Plan
@@ -40,12 +40,10 @@ result before selecting the leaf. The leaf owns the business behavior. Its V0–
 versions may deliver several coherent increments before the final version
 completes that behavior.
 
-Each version needs a bounded observable increment and an explicit completion
-state. Intermediate versions may prepare or connect part of the behavior when
-their result is independently verifiable. The final version must run the full
-business path and claim the user-observable outcome. A technical foundation may
-be planned separately only when it is reusable, independently verifiable, and
-explicitly consumed by a named business version.
+Each implementation version needs one independently verifiable increment.
+Only the final version targets the full business path. When extracting a
+technical foundation from that path, verify it is reusable, independently
+testable and consumed by a named business version.
 
 Record both maps in the plan:
 
@@ -115,6 +113,8 @@ Use this shape:
 
 ## Acceptance evidence
 
+<Input, action, expected result and relevant failure outcome at this freeze>
+
 ## Freeze and next handoff
 ```
 
@@ -145,12 +145,16 @@ references to describe proposed behavior without claiming runtime delivery.
 2. Inspect the real baseline. Trace one complete operation from external input
    through orchestration, domain rules, persistence or external effects to the
    observable output. Name real paths and symbols.
-3. Check the selected node's business boundary. Keep the full operation together. Split only when the result has an independent lifecycle, invariant, owner and acceptance check. If a split is needed, record it as a spec change requiring the user's scope, rather than creating an untracked directory.
-4. Define the version's smallest coherent observable increment. State the
-   complete behavior owned by the leaf, the increment delivered now, whether it
-   completes that behavior, what the reader can do before and after this version,
-   what it reuses and what remains later. Do not label an intermediate technical
-   step as behavior-complete.
+3. Keep one behavior in its leaf. Recheck the
+   [version sizing](../project-implementation-spec/SKILL.md#version-sizing)
+   against actual edits and callers. Identify the earliest useful result a
+   reader can run and keep without later edits. Check whether the rest adds
+   another independently verifiable capability or finishes the same one.
+4. If the frozen roadmap bundles distinct increments or separates inseparable
+   edits, propose the smallest split or merge to Spec. Give each proposed
+   version its check, handoff and affected dependencies. Leave the tree intact
+   and withhold build readiness until the boundary is resolved. Otherwise
+   record the before/after behavior, freeze condition and remaining scope.
 5. Apply Document selection to the version's `files` list. Check every
    changed contract has an owner and every output has a reason.
 6. Choose an implementation path from the business operation and existing code.
@@ -167,8 +171,9 @@ references to describe proposed behavior without claiming runtime delivery.
 7. Derive dependency order, wave membership, current pointer and next unlock.
 8. Validate the `.plan.md` links, IDs, paths, YAML snippets and acceptance
    commands. Keep execution records local and separate from public plan prose.
-   Specify a reader check with the scenario, input, runnable action or command,
-   and expected result. Keep broader test guidance brief and in prose by default.
+   For each implementation increment, specify the scenario, input, runnable
+   action or command, expected result and relevant failure outcome. Verify
+   that no check requires a later version. Keep broader test guidance brief.
 
 ## Design and implementation versions
 
@@ -178,9 +183,11 @@ rules that affect data, authorization, timing, API semantics or failure effects
 are settled. It does not claim runtime behavior.
 
 An implementation version starts from a named freeze and describes complete
-real-file edits, integration and a runnable check. Setup, a file inventory or a
-contract summary is not an implementation checkpoint. Preserve an explicitly
-agreed implementation-first V0 by its declared `kind`.
+real-file edits, integration and a runnable check. Ordinary setup stays with
+the capability that needs it. When a working toolchain is itself the requested
+deliverable, demonstrate it on the project's build and tests. Installation
+instructions alone do not qualify. Preserve an explicitly agreed
+implementation-first V0 by its declared `kind`.
 
 ## Boundaries
 
@@ -191,7 +198,9 @@ agreed implementation-first V0 by its declared `kind`.
 
 ## Handoff
 
-The output is the selected `.plan.md`, plus a concise report of baseline,
+For a boundary defect, return the proposed roadmap correction to
+`project-implementation-spec`. For a valid boundary, the output is the
+selected `.plan.md`, plus a concise report of baseline,
 selected node, dependencies, files, acceptance and unresolved
 questions. The next invocation is `project-implementation-build` for the exact
 version, or `project-implementation-review` when the plan itself needs review.

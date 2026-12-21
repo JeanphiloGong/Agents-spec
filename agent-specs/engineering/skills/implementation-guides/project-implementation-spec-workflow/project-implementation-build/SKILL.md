@@ -1,6 +1,6 @@
 ---
 name: project-implementation-build
-description: v0.5.0 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into ordered implementation steps, API and contract documents, and concise reader checks.
+description: v0.5.1 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into one verifiable increment with ordered steps, contracts and reader checks.
 ---
 
 # Project Implementation Build
@@ -138,6 +138,11 @@ executable capability gains.
    source names and applicable database dialect rather than
    inferring them from old prose. Distinguish observed behavior from proposed
    changes. Identify the full input -> state -> output path for this version.
+   Before drafting, check [version sizing](../project-implementation-spec/SKILL.md#version-sizing).
+   If this version bundles a useful, independently verifiable result with a
+   second capability, report the boundary and both checks to Plan. Likewise
+   flag a version that needs future edits to run. Pause the affected draft
+   without silently dropping scope or changing the roadmap.
 3. Establish safe verification.
    Use a disposable copy containing the actual relevant baseline, including
    relevant uncommitted files; do not use HEAD alone if the implementation document targets
@@ -147,13 +152,13 @@ executable capability gains.
 4. Open with the real scenario and bounded model.
    Explain who triggers the feature, what is missing today, and what the reader
    will observe after this version. Name the few concepts and invariants needed
-   to understand the change. Scope down the feature, not away its required real
-   authentication, persistence, caller, or transaction boundaries.
-   Verify the chosen scope is small enough to teach and check independently.
+   to understand the change. Preserve the increment's required authentication,
+   persistence, caller and transaction boundaries.
    Start with its business behavior, not a tour of configuration files. Keep
-   setup in brief prerequisites. An implementation foundation must execute a
-   meaningful rule. For a rule-heavy backend, introduce the model, its
-   invariants and state changes before showing the methods that enforce them.
+   setup in brief prerequisites unless the deliverable is a working toolchain
+   verified by a real project build and test. For a rule-heavy backend,
+   introduce the model, its invariants and state changes before showing the
+   methods that enforce them.
    For a simple query, explain the existing data shape and reuse its access
    path. For frontend work, lead with the user action, state and data flow.
 5. Write and verify one connected code step.
@@ -191,6 +196,8 @@ executable capability gains.
    no hidden edits or new logic in an appendix. Replay the final implementation document state
    and execute focused plus risk-appropriate regression checks. Record actual
    commands, results, and limits. Inspect the replay diff for undocumented work.
+   For `behavior-complete`, also replay the agreed operation from its entrypoint
+   to its final observable result. Mark missing integration evidence explicitly.
 8. Review and hand off.
    Apply this skill's verification checklist, repair implementation document defects, and remove only
    temporary artifacts created for this verification. Report the implementation document path,

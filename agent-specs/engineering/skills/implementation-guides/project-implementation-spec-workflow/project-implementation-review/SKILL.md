@@ -1,6 +1,6 @@
 ---
 name: project-implementation-review
-description: v0.6.0 - Review a versioned implementation specification against real source. Use when checking spec structure, .plan.md consistency, implementation order, contract coverage and acceptance evidence.
+description: v0.6.1 - Review a versioned implementation specification against real source. Use when checking version granularity, .plan.md consistency, implementation order, contract coverage and acceptance evidence.
 ---
 
 # Project Implementation Review
@@ -64,21 +64,30 @@ architecture; neither forces DDD or a second client/API family.
 
 ## Business-flow integrity
 
-Review each business behavior across its V0–Vn versions. Confirm that every
-version has a coherent observable increment, a stated completion state, and a
-handoff to the next increment. Confirm that the final `behavior-complete`
-version covers the complete operation, including cross-module persistence,
-external effects, confirmation, and response.
+Check [version sizing](../project-implementation-spec/SKILL.md#version-sizing)
+independently of the proposed version count. For a roadmap review, inspect
+the planned checks without requiring future code. Check each version's
+completion state and each intermediate handoff. Only the final implementation
+targets `behavior-complete`. For a built version, verify the increment from
+its own baseline and edits. A claim of full completion needs end-to-end
+evidence including the promised external effects.
 
-Flag a version that stops at a technical artifact without an observable
-increment, or that claims `behavior-complete` while another required chapter is
-still needed. A technical-only version is acceptable only when it has an
-independent acceptance check and a named downstream consumer. Check the
-business capability map separately from the technical dependency map.
+Return `needs-revision` for either defect, even if a final test passes.
+
+- An oversized version bundles independently usable increments. Identify the
+  earliest useful stopping point, its check and what the next version adds.
+- A fragment has no verifiable result until later edits land. Name the edits
+  to keep together. Several checks of one invariant can share a version.
+
+Flag a completion claim that still requires another chapter. A separately
+planned foundation must have an independent check and a named consumer.
+For a requested toolchain, the project it builds and tests is that consumer.
+Check the business capability map separately from the technical dependency map.
 
 ## Specification consistency
 
-Review the four layers in order. The root `.plan.md` must point to existing
+For an initialized specification, review the four layers in order.
+The root `.plan.md` must point to existing
 module and version paths. Each module `.plan.md` must match its declared child
 nodes. Apply the
 [document selection rules](../project-implementation-plan/SKILL.md#document-selection)
@@ -94,6 +103,7 @@ version.
 
 ## When to Use
 
+- A proposed roadmap needs review before its version boundaries are frozen.
 - A real-project implementation document is ready for acceptance or a checkpoint review.
 - The user asks whether steps, code, integration, or tests are missing.
 - A implementation document appears correct but readers keep asking where to put its code.
@@ -105,15 +115,16 @@ sibling build skill after identifying the defects.
 ## The Operating Loop
 
 1. Recover the acceptance boundary.
-   Read the latest agreed plan or discussion and the entire selected implementation document
+   Read the latest agreed plan or discussion and the selected roadmap or built
    version. Identify promised behavior, prerequisites, exclusions, baseline,
    module/mode, design authority, and claimed verification. Do not expand a
    foundation-only checkpoint into a complete feature, or shrink a complete
    feature into schemas only.
-   Read the root, module and selected version `.plan.md` files before reviewing
-   generated documents. Read a previous review record only when resuming this
-   review. Create only the review's own record; do not invent a plan or authoring
-   progress.
+   For a proposed roadmap, check the planned increments and their handoffs.
+   For existing versions, read the root, module and version `.plan.md` files
+   before reviewing documents. Read a previous review record only when
+   resuming this review. Create only the review's own record. Do not invent
+   a plan or authoring progress.
 2. Inspect the source independently.
    Read applicable rules and relevant current source, tests, and migrations
    where needed by the selected mode and scope.
@@ -147,6 +158,9 @@ sibling build skill after identifying the defects.
      values are transformed, reused, persisted, or returned. Mark static
      inspection separately from executed evidence.
 5. Trace the teaching chain.
+   For a roadmap alone, check version sizing, prerequisite order and expected
+   results. Scope the verdict to the proposed sequence. Apply document and
+   replay checks only to deliverables included in the review.
    For design V0 check logic first, contract documents next, and the derived
    implementation/verification plan last. Each proposed increment must fulfill
    identified behavior and contracts, with concrete expected results. Check
@@ -272,7 +286,8 @@ sibling build skill after identifying the defects.
       later code and test claims agree with that version's contract.
 - [ ] Applicable data-flow and model-boundary trace names values, owners,
       failure stops, and side effects.
-- [ ] Each checkpoint is reproducible from the previous edits.
+- [ ] Each implementation version has one independently checkable result.
+- [ ] Each built checkpoint is reproducible without later edits.
 - [ ] Findings cite concrete evidence and distinguish blockers from preferences.
 - [ ] Verification claims match the checks actually executed.
 - [ ] Review made no unauthorized source or implementation document edits.

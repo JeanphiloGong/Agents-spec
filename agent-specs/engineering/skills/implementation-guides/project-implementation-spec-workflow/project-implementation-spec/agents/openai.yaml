@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Implementation Spec"
-  short_description: "v0.1.6 - Initialize the complete spec roadmap"
-  default_prompt: "Use $project-implementation-spec to select the specification root and initialize the module and version tree, dependency roadmap and deliverables in each version .plan.md."
+  short_description: "v0.1.7 - Size verifiable versions before freezing the roadmap"
+  default_prompt: "Use $project-implementation-spec to trace each business behavior, identify independently verifiable increments against the baseline, then initialize the roadmap and version .plan.md files with checks and handoffs."

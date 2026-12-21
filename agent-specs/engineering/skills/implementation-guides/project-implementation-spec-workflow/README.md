@@ -1,6 +1,8 @@
 # Project Implementation Specification Workflow
 
-Versions: **v0.1.6** (spec); **v0.8.0** (plan); **v0.5.0** (build); **v0.6.0** (review).
+| Spec | Plan | Build | Review |
+| --- | --- | --- | --- |
+| v0.1.7 | v0.8.1 | v0.5.1 | v0.6.1 |
 
 This package creates a business-capability-first implementation specification for an existing project.
 The documents can be written as clear, step-by-step guidance for implementers,
@@ -66,6 +68,12 @@ implementation specification
 Stable semantic IDs own dependencies. Numeric outlines support navigation. An
 alphabetic label is reserved for an alternative or conditional branch. A
 composite node does not receive a local V0–Vn line.
+
+Use the [version sizing rules](project-implementation-spec/SKILL.md#version-sizing)
+before freezing a leaf. A reader should be able to stop at each implementation
+version, run its check and keep the result as a Git checkpoint. The number of
+versions follows the work still needed from the actual baseline. See the
+[project creation example](project-implementation-review/references/acceptance-scenarios.md#business-behavior-with-incremental-versions).
 
 ## Boundaries
 

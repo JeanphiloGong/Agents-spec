@@ -2,7 +2,7 @@
 
 ## Contents
 
-- Version planning and direct build
+- Version sizing, document selection and direct build
 - Integration, partial scope, dialect and dirty baseline review
 - Standalone routing
 - Local records, resumption, and public prose
@@ -26,15 +26,40 @@ fixture, record the chosen skill and output, then compare with these criteria.
 
 ## Business behavior with incremental versions
 
-Prompt: "Plan project creation across wallet authorization, project persistence,
-real Gitea repository creation, contract deployment and chain confirmation."
+"Plan project creation for a reader implementing it by hand. Wallet
+authorization and a tested ContribShare contract exist. We still need durable
+configuration, duplicate protection, real local Gitea and chain integration,
+restart recovery and the user-facing creation flow."
 
-Expected: keep `create-project` as one business behavior with V0 design and
-multiple implementation versions. Each version has an observable increment,
-completion state and handoff. The final version is the only one marked
-`behavior-complete` and must replay the full local flow. Do not compress every
-integration into one unexplained V1 or present a repository-only step as project
-creation completion.
+Keep one `create-project` leaf. One possible sequence follows. Each row starts
+from the preceding freeze. Only the last row targets `behavior-complete`.
+
+| Version | New result | Check at this point |
+| --- | --- | --- |
+| V0 | Agreed flow, states, API and data contracts | Trace success, duplicate submission and timeout through the contracts. |
+| V1 | Stored project and contract configuration | Create through the internal operation and read back the same configuration. A failed save leaves no partial project. |
+| V2 | Idempotent submission | Submit the same request concurrently and check that only one project exists. |
+| V3 | Real repository linked to the project | Query local Gitea and match the saved repository identity. A failed call leaves no success claim. |
+| V4 | Submitted deployment with durable transaction identity | Sign and broadcast on a local chain. Read the saved transaction ID while confirmation is pending. |
+| V5 | Confirmed deployment after restart | Resume the saved transaction after a timeout, verify the deployed contract and persist its address without a second deployment. |
+| V6 | One user action connects the preceding operations | From an authorized wallet, submit once and retrieve both verified addresses from the same project. |
+
+Change the baseline and reassess. If the contract is missing, evaluate a
+buildable, tested base contract as an increment before deployment. If the
+user-facing orchestration already works by V5, run the full check there and
+omit a redundant V6. Never infer real integration from mocked responses.
+
+## Version sizing counterexamples
+
+| Request | Expected decision |
+| --- | --- |
+| Plan a frozen V1 containing every new result above. | Propose the first useful split and repeat for the rest. Give Spec the checks and handoffs without renumbering the tree. |
+| Build a deployment version that silently adds independently testable restart recovery. | Report the transaction and restart checks to Plan before drafting. Preserve the approved scope. |
+| Review a single V1 with all those new results and a passing final test. | Return `needs-revision` and identify the missing intermediate freezes. |
+| Review schema, repository and service versions that can only run together. | Return `needs-revision` and combine them in the proposed first runnable persistence increment. |
+| Plan reward inventory and authorized payouts. | Separate independently queryable inventory from payout. Keep authorization and insufficient-stock checks with payout. Split duplicate protection only if the earlier result is safe and useful on its own. |
+| Plan PR reward decisions with review binding, concurrent reservation and invalidation. | Look for separate checks for the bound decision, contention for the last unit and re-review after a changed PR. Preserve required attribution from the first valid decision. |
+| Set up Foundry so the project's existing contract suite runs. | One V1 can cover configuration, `forge build` and `forge test`. Installation alone proves no project result. |
 
 ## Plan: Versions in a Real Project
 

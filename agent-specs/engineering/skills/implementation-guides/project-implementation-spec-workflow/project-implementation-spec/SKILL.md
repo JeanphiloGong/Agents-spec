@@ -1,6 +1,6 @@
 ---
 name: project-implementation-spec
-description: v0.1.6 - Initialize a complete in-scope implementation specification for an existing project. Use when selecting the specification root, creating all planned version directories and seeding their .plan.md files.
+description: v0.1.7 - Map business behaviors to independently verifiable implementation versions. Use when initializing an implementation specification or revising the scope of its version roadmap.
 ---
 
 # Project Implementation Spec
@@ -85,16 +85,48 @@ Numeric outlines are navigation labels. Stable IDs own dependencies and links.
 Alphabetic labels identify alternatives or conditional branches under a branch
 group. Do not use a version line on a composite node.
 
+## Version sizing
+
+Before creating directories, trace each business behavior from its trigger
+to the agreed outcome. Keep that behavior in one leaf. Inspect the actual
+baseline and record existing capabilities as dependencies. Size only the
+changes still needed.
+
+1. Look for points where a reader can stop, run the work so far and observe
+   a new result. Consider a new rule, concurrency guarantee, durable state,
+   external effect, asynchronous confirmation or recovery after failure.
+2. At each point, ask whether the earlier result can be checked without later
+   edits, kept as a useful Git checkpoint and reused by the remaining work.
+   If the remaining work adds a distinct, independently testable result,
+   split there. Repeat on both parts, including the final integration.
+3. Keep edits together when splitting would break a required invariant or
+   leave only setup, scaffolding or a layer with no testable behavior.
+   A requested toolchain can stand alone if the project builds and tests
+   with it. Installation alone proves too little.
+   Keep multiple checks of the same guarantee within that version. Stop when
+   each version delivers one such result. A simple capability may need just
+   V1. Never choose a count from a template, file count or chapter number.
+4. Record the proposed sequence in the leaf roadmap. For each version give
+   the starting state, new result, immediate check and expected outcome,
+   relevant failure case and handoff. Explain any decision to combine
+   seemingly independent results. A checkpoint describes when a commit would
+   be meaningful. It does not authorize a commit.
+
+Usually start with a design V0. Review its flow, decisions and contracts
+as documents.
+Preserve an agreed implementation-first V0 and apply the same sizing test
+as for V1–Vn. Mark design and partial increments `intermediate`. Reserve
+`behavior-complete` for the final implementation version targeting the full
+end-to-end check. A planned check is not evidence of execution.
+
 ## Module and version `.plan.md` contracts
 
 A module plan records its boundary, child leaves, owner, inputs and outputs,
 invariants, failure paths, dependencies and local version roadmap. It does not
 repeat the entire root map.
 
-A leaf owns one complete business behavior. Its version plans record
-independent increments toward that behavior. During spec initialization, create
-this file for every planned V0–Vn version and list its
-known deliverables under `files`. Apply the
+Seed each version's `.plan.md` from its roadmap entry and list its known
+deliverables under `files`. Apply the
 [document selection rules](../project-implementation-plan/SKILL.md#document-selection)
 to known changes. For example, seed both `api.md` and `db.md` when a version
 adds an endpoint and a table. Leave uncertain outputs for Plan to resolve
@@ -110,6 +142,13 @@ against source. Create no placeholder documents.
 
 ## Goal
 
+## Business behavior and increment
+
+- behavior: <complete business behavior owned by this leaf>
+- completion: intermediate | behavior-complete
+- increment: <observable result delivered by this version>
+- full-flow handoff: <prior state, next state and remaining steps>
+
 ## Included boundary
 
 ## Excluded boundary
@@ -121,6 +160,8 @@ against source. Create no placeholder documents.
 ## Implementation steps
 
 ## Acceptance evidence
+
+<Input, action, expected result and relevant failure outcome at this freeze>
 
 ## Handoff to the next version
 ```
@@ -143,10 +184,9 @@ their downstream versions instead of omitting the rest of the roadmap.
 3. Assign stable IDs and display outlines independently. Keep ordinary required
    children numeric and use alphabetic branch labels only for forks.
 4. Select the specification root using the destination rules above.
-5. Derive the complete local version line for every selected leaf. Usually this
-   includes a design V0 and the implementation versions needed to reach the
-   requested capability. Stop at the agreed scope, not at the first unresolved
-   detail.
+5. Apply [version sizing](#version-sizing) to every selected leaf before
+   freezing its V0–Vn roadmap. For an authorized revision, preserve completed
+   checkpoints and update the affected plans, dependencies and navigation.
 6. Freeze module, leaf and every planned version directory. Add root, module
    and version `.plan.md` files with their ownership, predecessor and status.
 7. Write the root roadmap with version plan links, dependency edges,
@@ -171,5 +211,6 @@ their downstream versions instead of omitting the rest of the roadmap.
 Initialization is complete when every frozen node has a stable ID and path, the
 full agreed V0–Vn roadmap exists, each module and planned version has a
 `.plan.md`, the root roadmap records dependencies, each version plan lists its
-known deliverables, and README navigation resolves. Use
+known deliverables, each proposed implementation check depends only on
+work through its own version, and README navigation resolves. Use
 `project-implementation-plan` to detail the selected module or version.
