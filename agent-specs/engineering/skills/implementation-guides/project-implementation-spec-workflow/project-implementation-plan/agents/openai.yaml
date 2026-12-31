@@ -1,4 +1,0 @@
-interface:
-  display_name: "Project Implementation Plan"
-  short_description: "v0.8.1 - Check version scope and plan a verifiable increment"
-  default_prompt: "Use $project-implementation-plan to check the selected boundary against real source. Flag needed splits or merges before detailing one existing .plan.md with dependencies, document outputs, steps, acceptance and handoff."

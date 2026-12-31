@@ -1,4 +1,0 @@
-interface:
-  display_name: "Project Implementation Spec"
-  short_description: "v0.1.7 - Size verifiable versions before freezing the roadmap"
-  default_prompt: "Use $project-implementation-spec to trace each business behavior, identify independently verifiable increments against the baseline, then initialize the roadmap and version .plan.md files with checks and handoffs."

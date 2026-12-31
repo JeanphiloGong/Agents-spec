@@ -21,7 +21,7 @@ Invoke a skill by its `name` from the target `SKILL.md`. For example:
 
 ```text
 $git-commit-skill
-$project-implementation-build
+$project-impl-build
 $code-review-and-quality
 ```
 

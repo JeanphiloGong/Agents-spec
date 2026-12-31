@@ -93,7 +93,7 @@ Look for at least two signs of distinct ownership or acceptance boundaries.
 
 ## Version boundaries within a leaf
 
-Apply [version sizing](../../project-implementation-spec/SKILL.md#version-sizing)
+Apply [version sizing](../../project-impl-spec/SKILL.md#version-sizing)
 within each behavior. A version can add a new guarantee under the same owner.
 For example, saving and reading a project can precede proving that concurrent
 submissions create only one project. Keep the constraint, caller and conflict

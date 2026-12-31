@@ -1,5 +1,5 @@
 ---
-name: project-implementation-spec
+name: project-impl-spec
 description: v0.1.7 - Map business behaviors to independently verifiable implementation versions. Use when initializing an implementation specification or revising the scope of its version roadmap.
 ---
 
@@ -127,7 +127,7 @@ repeat the entire root map.
 
 Seed each version's `.plan.md` from its roadmap entry and list its known
 deliverables under `files`. Apply the
-[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+[document selection rules](../project-impl-plan/SKILL.md#document-selection)
 to known changes. For example, seed both `api.md` and `db.md` when a version
 adds an endpoint and a table. Leave uncertain outputs for Plan to resolve
 against source. Create no placeholder documents.
@@ -213,4 +213,4 @@ full agreed V0–Vn roadmap exists, each module and planned version has a
 `.plan.md`, the root roadmap records dependencies, each version plan lists its
 known deliverables, each proposed implementation check depends only on
 work through its own version, and README navigation resolves. Use
-`project-implementation-plan` to detail the selected module or version.
+`project-impl-plan` to detail the selected module or version.

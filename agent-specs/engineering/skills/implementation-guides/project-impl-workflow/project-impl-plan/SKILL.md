@@ -1,5 +1,5 @@
 ---
-name: project-implementation-plan
+name: project-impl-plan
 description: v0.8.1 - Plan one module or leaf version against real project source. Use when checking version boundaries or defining the increment, dependencies, documents and acceptance evidence in an existing .plan.md.
 ---
 
@@ -9,7 +9,7 @@ description: v0.8.1 - Plan one module or leaf version against real project sourc
 
 Fill one already-created module or leaf-version `.plan.md` inside an existing
 implementation specification. The structure must already have been initialized
-by `project-implementation-spec`. This skill turns a frozen location into a
+by `project-impl-spec`. This skill turns a frozen location into a
 build-ready plan against the real source repository.
 
 It does not create modules, versions, branches or the specification root. It
@@ -146,7 +146,7 @@ references to describe proposed behavior without claiming runtime delivery.
    through orchestration, domain rules, persistence or external effects to the
    observable output. Name real paths and symbols.
 3. Keep one behavior in its leaf. Recheck the
-   [version sizing](../project-implementation-spec/SKILL.md#version-sizing)
+   [version sizing](../project-impl-spec/SKILL.md#version-sizing)
    against actual edits and callers. Identify the earliest useful result a
    reader can run and keep without later edits. Check whether the rest adds
    another independently verifiable capability or finishes the same one.
@@ -199,11 +199,11 @@ implementation-first V0 by its declared `kind`.
 ## Handoff
 
 For a boundary defect, return the proposed roadmap correction to
-`project-implementation-spec`. For a valid boundary, the output is the
+`project-impl-spec`. For a valid boundary, the output is the
 selected `.plan.md`, plus a concise report of baseline,
 selected node, dependencies, files, acceptance and unresolved
-questions. The next invocation is `project-implementation-build` for the exact
-version, or `project-implementation-review` when the plan itself needs review.
+questions. The next invocation is `project-impl-build` for the exact
+version, or `project-impl-review` when the plan itself needs review.
 
 Read the applicable references for hierarchy, backend/frontend data flow,
 contract writing and local planning records. These are heuristics. The real

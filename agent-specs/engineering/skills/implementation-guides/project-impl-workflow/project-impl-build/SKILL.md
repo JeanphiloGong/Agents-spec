@@ -1,5 +1,5 @@
 ---
-name: project-implementation-build
+name: project-impl-build
 description: v0.5.1 - Build declared implementation specification documents against real project source. Use when turning an approved version .plan.md into one verifiable increment with ordered steps, contracts and reader checks.
 ---
 
@@ -51,7 +51,7 @@ path.
 Read the root and module `.plan.md` for context and verify the selected version's
 baseline. Build the documents listed under `files` in the version `.plan.md`.
 Check the list against the
-[document selection rules](../project-implementation-plan/SKILL.md#document-selection)
+[document selection rules](../project-impl-plan/SKILL.md#document-selection)
 before writing. If the version requires an undeclared document, report the
 missing output and its source evidence to Plan. Keep the approved list intact.
 For each declared contract, cover the applicable details in the table and link
@@ -138,7 +138,7 @@ executable capability gains.
    source names and applicable database dialect rather than
    inferring them from old prose. Distinguish observed behavior from proposed
    changes. Identify the full input -> state -> output path for this version.
-   Before drafting, check [version sizing](../project-implementation-spec/SKILL.md#version-sizing).
+   Before drafting, check [version sizing](../project-impl-spec/SKILL.md#version-sizing).
    If this version bundles a useful, independently verifiable result with a
    second capability, report the boundary and both checks to Plan. Likewise
    flag a version that needs future edits to run. Pause the affected draft
