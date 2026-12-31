@@ -14,7 +14,7 @@ agents-spec-repo 用于管理 AI Agents 在不同工程/产品角色下的行为
 ## 🔧 Skills（Codex 技能）
 本仓库支持将项目规范与工作流沉淀为 Codex Skills，便于外部开发者或客户通过 AI 直接与项目交互。
 参考： [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
-技能推荐按角色放置在 `agent-specs/<role>/skills/` 目录中，便于与角色规范绑定；如需本机使用，可同步到 `~/.codex/skills`。
+技能按角色放在 `agent-specs/<role>/skills/`。从仓库根目录执行 `bash scripts/install-shared-skills.sh`，将选定的技能链接到 Pi 和 Codex 共用的 `~/.agents/skills/`。脚本可重复执行，遇到同名冲突会停止，缺少源码时会提示并跳过。默认不安装 tmux 编排和虚拟机控制技能。在 Pi 中运行 `/reload`，重新启动 Codex 以刷新技能列表。
 显式外部记忆体系可使用 `project-memory-skill`，默认将项目记忆沉淀到 `~/.agents/memories/projects/<project-slug>/`。
 
 ## 🤝 协作方式
@@ -164,7 +164,7 @@ It also ships role indexes and reusable project-governance skills for quick adop
 ## 🔧 Skills (Codex)
 This repo supports Codex Skills so external developers or customers can use AI to integrate with a project.
 Reference: [OpenAI Codex Skills](https://developers.openai.com/codex/skills)
-Place skills under `agent-specs/<role>/skills/` and sync to `~/.codex/skills` if needed.
+Keep skills under `agent-specs/<role>/skills/`. Run `bash scripts/install-shared-skills.sh` from the repository root to link selected skills into `~/.agents/skills/` for Pi and Codex. Reruns preserve matching links, stop on conflicts and warn about missing sources. The installer skips tmux orchestration and VM control skills. Run `/reload` in Pi and restart Codex to refresh discovery.
 
 ## 🤝 Collaboration
 - Read `AGENTS.md` and `agent-specs/coordination/skills/project-agents-md-skill/references/AGENTS.template.md` first to understand boundaries

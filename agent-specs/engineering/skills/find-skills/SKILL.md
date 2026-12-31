@@ -100,7 +100,7 @@ from a repository or run bulk updates as part of one skill addition.
 For this repository, keep maintained sources under
 `agent-specs/engineering/skills/<skill-name>/`, with `SKILL.md` and
 `agents/openai.yaml`. Preserve the upstream license and source revision.
-Follow the existing `~/.codex/skills` discovery links for local availability
+Follow the existing `~/.agents/skills` discovery links for local availability
 instead of creating a second independently maintained copy. Use
 `project-skill-author` when local adaptation is needed.
 

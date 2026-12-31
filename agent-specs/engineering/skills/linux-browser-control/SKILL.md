@@ -190,7 +190,7 @@ For actual work, import and hold the connection:
 
 ```javascript
 const { connectLinuxBrowser } = await import(
-  `${process.env.HOME}/.codex/skills/linux-browser-control/scripts/connect_browser.mjs`
+  `${process.env.HOME}/.agents/skills/linux-browser-control/scripts/connect_browser.mjs`
 );
 const connection = await connectLinuxBrowser({
   name: "social-media",

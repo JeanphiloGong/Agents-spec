@@ -39,7 +39,7 @@ on that extra lease so it does not conflict with the topic's own target claim:
 
 ```javascript
 const { acquireLease } = await import(
-  `${process.env.HOME}/.codex/skills/linux-browser-control/scripts/lease.mjs`
+  `${process.env.HOME}/.agents/skills/linux-browser-control/scripts/lease.mjs`
 );
 const submission = acquireLease({
   endpoint: connection.profile.cdp_endpoint,
